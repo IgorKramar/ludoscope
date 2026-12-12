@@ -413,3 +413,49 @@ export async function auditTraceability(
     ],
   });
 }
+
+/** Flag upstream intent and downstream evidence separately. No inferred links. */
+export async function inspectDrift(
+  root: string,
+  input: unknown,
+  signal?: AbortSignal,
+) {
+  const manifest = validateTraceability(input);
+  const audit = await auditTraceability(root, manifest, signal);
+  const upstream = new Map<string, string[]>(),
+    downstream = new Map<string, string[]>();
+  for (const { from, to } of manifest.links) {
+    if (!upstream.has(to)) upstream.set(to, []);
+    if (!downstream.has(from)) downstream.set(from, []);
+    upstream.get(to)!.push(from);
+    downstream.get(from)!.push(to);
+  }
+  function linked(start: string, links: Map<string, string[]>) {
+    const seen = new Set([start]);
+    for (const key of seen)
+      for (const next of links.get(key) ?? []) seen.add(next);
+    seen.delete(start);
+    return [...seen];
+  }
+  return {
+    audit,
+    review: audit.bindings
+      .filter((b) => b.status !== "current")
+      .map((b) => ({
+        id: b.id,
+        reason: b.status,
+        classification:
+          b.status === "stale" ? "fingerprint_changed" : "binding_unverified",
+        inspect_upstream: linked(b.id, upstream),
+        recheck_downstream: linked(b.id, downstream),
+      })),
+    without_mechanic: audit.bindings
+      .filter((b) => b.kind === "implementation" && !upstream.has(b.id))
+      .map((b) => b.id),
+    without_implementation: audit.bindings
+      .filter((b) => b.kind === "mechanic" && !downstream.has(b.id))
+      .map((b) => b.id),
+    limitation:
+      "File-level changes and missing declarations only. Review reported revision and dirtiness separately. Recheck candidates do not establish failed tests or design disagreement.",
+  };
+}

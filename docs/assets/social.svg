@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="heading">
+<title id="heading">LUDOSCOPE — Understand the game behind the game</title>
+<rect width="1200" height="630" fill="#101822"/>
+<g fill="none" stroke="#62e1bc" stroke-width="8"><circle cx="158" cy="155" r="67"/><circle cx="158" cy="155" r="32"/><path d="M92 155H224M158 88V222M205 203L254 252"/></g>
+<g font-family="system-ui,sans-serif" fill="#e7f2f7"><text x="86" y="365" font-size="94" font-weight="700" letter-spacing="9">LUDOSCOPE</text><text x="90" y="447" font-size="43">Understand the game behind the game.</text><text x="91" y="563" font-size="25" fill="#adc1ce">Igor Kramar   /   Game systems and simulation</text></g>
+<g stroke="#62e1bc" stroke-width="3" fill="none"><path d="M738 157H1072M820 157L880 91H995L1068 157L995 223H880Z"/><g fill="#101822"><circle cx="738" cy="157" r="11"/><circle cx="820" cy="157" r="11"/><circle cx="880" cy="91" r="11"/><circle cx="995" cy="91" r="11"/><circle cx="1068" cy="157" r="11"/><circle cx="995" cy="223" r="11"/><circle cx="880" cy="223" r="11"/></g></g>
+</svg>

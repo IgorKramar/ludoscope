@@ -160,7 +160,10 @@ export const Content = z.strictObject({
     .array(
       z.strictObject({
         id: Id,
-        pattern: Text,
+        pattern: Text.refine(
+          (value) => value !== "__proto__",
+          "Reserved pattern name",
+        ),
         valid: z.boolean(),
         reachable: z.boolean(),
         solvable: z.boolean(),

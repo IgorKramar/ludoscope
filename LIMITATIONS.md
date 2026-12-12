@@ -1,4 +1,16 @@
-# Известные ограничения 0.7.0
+# Known limits and migration · 0.8.0-beta.1
+
+Use Node 22.12+ for a source build. Existing project and FIP envelopes remain readable. Registry 1.2 reads 1.0 and 1.1. Imported verified claims without content provenance are excluded from retrieval during merging. Older clients may reject new edge types. Keep your previous profile and a private backup. A new initialization refuses an existing memory directory. Profile YAML aliases are disabled.
+
+The [lab](docs/LAB.md) supports whole stock units, fixed tick order, up to 6 models and 64 seeds. The legacy algebraic search omits fractional or unsafe recipe quantities. Rescale before looking for integer conversions. Timeouts and concurrency can reject calls that previously blocked. [Resource limits](SECURITY.md). The [map](docs/WORKFLOW.md) uses structural heuristics and shows a compact diagram only up to 32 nodes and 100 edges. A table remains available. The [adapters](docs/GAME-CASES.md) handle narrow declarations. Sixteen tailoring recipes were excluded. The isolated power calculation omits spatial routing.
+
+The UI offers five views, local input editing and exports. It does not open a project, authenticate study provenance, display a traceability workspace or write approved decisions. Use CLI for these files. The UI shell is bilingual. Diagnostics, source material and some skills retain their original language. Human studies, complete literature coverage and general agent superiority remain open.
+
+## Ограничения текущей версии
+
+Для сравнения нужны целые запасы в одинаковых единицах. Порядок процессов важен. На карте видны структурные связи, причинность проверяется отдельно. Новые проекты получают случайные идентификаторы. Старые профили сохраняются. Перед обновлением сделай приватную копию памяти. Псевдонимы YAML отключены. Автономный интерфейс не записывает решения в проект. Для этого есть CLI. Поддержка языков в диагностике частичная.
+
+## Историческая справка о версии 0.7.0
 
 Это работающий ограниченный релиз. Полная приёмка 1.0 по исходному ТЗ ещё не заявлена.
 
@@ -31,3 +43,5 @@
 
 - Трассировка 0.6.0 проверяет явно объявленные связи и исходные байты, а не смысл программы и не факт выполнения тестов. Файлы читаются последовательно; это не транзакционный снимок и не защита от всех конкурентных TOCTOU-атак. Без `revision` Git не вызывается. Dirty state не включает ignored files и внутреннее состояние submodules.
 - Пилот Hydrocraft ограничен хлопковой цепочкой. Игровое время, доступ к станциям, приобретение предметов, загрузка Lua и другие рецепты не смоделированы. Нужны отдельная проверка в Project Zomboid и реальные участники.
+
+The procedural sample field `pattern` reserves `__proto__`. This name cannot round-trip reliably as a result key in the SDK. Rename such a pattern before submission.

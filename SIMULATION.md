@@ -1,5 +1,7 @@
 # Systems Lab
 
+See the [new comparison lab](docs/LAB.md) for seed lists, integer scaling, bounds, flow reconciliation and growth windows.
+
 Реализована ограниченная дискретная ресурсная модель. Это не универсальный физический движок или симулятор игроков. Вход: `schemas/Model.schema.json`; рабочие примеры: `examples/*/economy.json`.
 
 ```json

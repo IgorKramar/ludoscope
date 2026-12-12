@@ -1,4 +1,30 @@
-# Путь от 0.6 к 1.0
+# Road to 1.0
+
+[Tracking issue](https://github.com/IgorKramar/ludoscope/issues/1) · [Verification](docs/verification-0.8.md) · [Known limits](LIMITATIONS.md)
+
+The 0.8 beta is a usable checkpoint. Open items remain release gates where they affect claims of stability or research validity. No deadline or automatic stable release.
+
+| Milestone | Available in this tree | Outstanding evidence or work |
+|---|---|---|
+| M0 Audit | Repeated 0.6 baseline, reviewed 0.7, [method comparison](docs/RESEARCH.md) | Validate further design methods against live workloads |
+| M1 Reasoning | 23 sources, 221 entries, 32 inquiry lenses, typed map and diff | Primary studies of flow and learning, content review beyond selected passages, coverage audit for older entries |
+| M2 Simulation | Reconciled flows, common seeds, shortages, bounded gain windows, worker cancellation | Dynamic markets and waiting-time models only with calibration cases |
+| M3 Experience | Skill, time and resource gates, narrative truncation fix, voice review | Real input and animation traces, human perception and recovery studies |
+| M4 Code | Two declaration adapters, recipe drift, review paths for stale bindings | Broader engine support, semantic tests, end-to-end evaluation records |
+| M5 Studies | Subject-weighted descriptive summaries and protocol | Consenting participants, independent analysis of confounds and sampling |
+| M6 Studio | Local economy, map, progression, study and knowledge views | Project and trace workspaces, accessible graph testing, complete localization |
+| M7 Integration | npm, stdio, Codex installation, WORLD FORGE and isolated Chronicle | Cross-platform clients, upgrade testing, multi-agent field use |
+| M8 Games | [Two versioned read-only studies](docs/GAME-CASES.md) | Runtime inventory/callback checks and mechanical overload tests on disposable saves |
+| M9 Evaluation | Reproducible benchmarks, independent code review, local artifacts | Blind replicated agent tasks, human assessment, supported OS matrix and owner release decision |
+
+## Что требуется для следующей проверки
+
+Для Hydrocraft нужен отдельный профиль Project Zomboid с закреплённой версией мода. Для Sun Haven Create нужна совместимая сборка и отдельное сохранение. Условия и наблюдения перечислены в [разборе модов](docs/GAME-CASES.md). Для оценки понятности и темпа нужны согласившиеся участники по [протоколу](docs/WORKFLOW.md). До этого выводы относятся к коду и моделям. Выпуск стабильной версии требует отдельного решения автора.
+
+## История дорожной карты 0.6
+
+Ниже сохранён прежний план. Состояние задач на текущую дату указано в таблице выше.
+
 
 ## Завершённый этап 0.5.0
 

@@ -44,3 +44,5 @@ Audit sources, sinks, production, exchange and bounded resource cycles with expl
 
 ## 10. Связанные Skills
 systems-design, balance-analysis, emergence-analysis. Загружай следующий Skill только при переходе к соответствующей задаче; не читай всю библиотеку заранее.
+
+For a replayable integer-stock comparison, use `ludoscope_run_lab` with common seeds, explicit initial stocks, ordered recipes and warning bounds. Keep the normalized input with the result. Inspect gross flows, shortfalls, invariant violations and one concrete growth window. Vary one assumption, then inspect the first changed tick. Report the seed and search bounds. Treat accidental duplication as a hypothesis until the schedule is feasible in the game. A finite search cannot rule out other paths.

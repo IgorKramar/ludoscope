@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0-beta.1 · 2026-12-12 · unpublished
+
+Adds an offline bilingual Studio, seeded economic comparisons, isolated MCP calculations, progression gates, subject-level summaries, contextual lens protocols, map comparison and two static adapters. New project memory uses random IDs and staged initialization. Existing profiles remain unchanged. See [migration and limits](LIMITATIONS.md), [workflow](docs/WORKFLOW.md) and [verification](docs/verification-0.8.md).
+
 ## 0.7.0 — optional Chronicle HTTP adapter
 
 - Опубликованный HTTP FIP v1: scoped capabilities/read, latest decision revisions, explicit experiment result convention и проверенный ACK.

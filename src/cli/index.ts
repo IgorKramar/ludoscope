@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { inspectDrift } from "../analysis/traceability.js";
 import { VERSION } from "../core/version.js";
 import { Command } from "commander";
 import path from "node:path";
@@ -92,11 +93,19 @@ cli
 cli.command("context").action(async () => print(await store().context()));
 cli
   .command("trace <manifest-file>")
+  .option(
+    "--impact",
+    "Show declared upstream intent and downstream recheck candidates",
+  )
   .description(
     "Audit read-only project bindings; manifest is relative to the current working directory",
   )
-  .action(async (file) => {
+  .action(async (file, o) => {
     const manifest = JSON.parse(await readBounded(process.cwd(), file));
+    if (o.impact) {
+      print(await inspectDrift(store().root, manifest));
+      return;
+    }
     print(await invoke("ludoscope_check_traceability", { manifest }, store()));
   });
 const knowledge = cli.command("knowledge");

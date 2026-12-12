@@ -157,6 +157,21 @@ describe("Research contracts", () => {
     ).toEqual([]);
   });
   it("keeps literal names safe and labels incomplete searches", () => {
+    expect(() =>
+      procedural({
+        samples: [
+          {
+            id: "id",
+            pattern: "__proto__",
+            valid: true,
+            reachable: true,
+            solvable: true,
+            resources: [],
+          },
+        ],
+        required_resources: [],
+      }),
+    ).toThrow("Reserved pattern name");
     const event = { id: "e", requires: { constructor: true }, effects: {} };
     expect(() => narrative({ initial: {}, events: [event] })).toThrow();
     expect(

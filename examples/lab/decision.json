@@ -1,0 +1,13 @@
+{
+  "id":"decision.furnace.prototype",
+  "status":"approved",
+  "problem":"Ore accumulates after assisted mining.",
+  "context":"Synthetic workshop, 40 ticks, 16 seeds. See .ludoscope/reports/trial.one.json.",
+  "alternatives":["Increase storage","Increase furnace throughput"],
+  "chosen":"Prototype a second smelting slot and rerun the model.",
+  "rationale":"One furnace can make at most 40 ingots, enough for 13 tools. Storage alone cannot increase this rate.",
+  "consequences":["A faster furnace could move the shortage upstream."],
+  "mechanics":["smelt"],
+  "revisit_when":["If the ore warning persists, inspect arrivals and consumption."],
+  "date":"2026-12-12T00:00:00Z"
+}

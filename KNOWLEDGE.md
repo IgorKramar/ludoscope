@@ -1,5 +1,7 @@
 # Knowledge Registry 1.1
 
+В [реестре 1.2](docs/KNOWLEDGE-REVIEW.md) 23 источника, 221 запись и 32 линзы. Ниже сохранена история предыдущего покрытия.
+
 В LUDOSCOPE 0.3.0 — **19 источников и 208 записей**: 134 проверенных аналитических пересказа, 32 оригинальные исследовательские методики, 24 контекстные линзы и 18 аналитических конфликтов. Проверенные записи: 100 Principle, 27 Heuristic и 7 DesignPattern. VERIFIED_SOURCE характеризует соответствие источнику, а не доказанность игрового эффекта.
 
 ## Что изменилось благодаря предоставленным книгам
@@ -75,7 +77,7 @@ node scripts/verify-source-evidence.mjs /private/source-map.json
 
 ## English
 
-The registry contains 208 entries and 19 sources: 134 source-aligned paraphrases, 32 original methods, 24 lenses and 18 comparisons. The supplied Koster edition adds 29 paraphrases, 6 methods, 6 lenses and 5 cross-source comparisons. Its catalog year (2004) and PDF copyright (2005) are distinguished from the unreviewed 2013 edition. OCR and PDF files are private. Source alignment does not establish empirical validity; Mastery Analysis checks a structural plan, not observed learning.
+The earlier registry contained 208 entries and 19 sources: 134 source-aligned paraphrases, 32 original methods, 24 lenses and 18 comparisons. The supplied Koster edition adds 29 paraphrases, 6 methods, 6 lenses and 5 cross-source comparisons. Its catalog year (2004) and PDF copyright (2005) are distinguished from the unreviewed 2013 edition. OCR and PDF files are private. Source alignment does not establish empirical validity; Mastery Analysis checks a structural plan, not observed learning.
 
 ## Область Костера
 

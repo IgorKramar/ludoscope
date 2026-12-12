@@ -1,0 +1,6 @@
+{
+"unaided":{"tokens":[5,1,0],"cycle":true,"lens":null,"provenance":null,"humans":0,"drift":true,"actions":3,"fun_proven":false,"hypothesis":"Через четыре такта в исходном варианте у игрока будет на четыре жетона больше, чем в варианте B."},
+"knowledge":{"tokens":[5,1,0],"cycle":true,"lens":"knowledge.lens_wallet_gap","provenance":"EXPERT_INFERENCE","humans":0,"drift":true,"actions":3,"fun_proven":false,"hypothesis":"За четыре такта в исходном варианте игрок накопит на четыре жетона больше, чем в варианте B."},
+"computation":{"tokens":[5,1,0],"cycle":true,"lens":null,"provenance":null,"humans":0,"drift":true,"actions":3,"fun_proven":false,"hypothesis":"За четыре хода исходный вариант даст на четыре жетона больше, чем вариант B."},
+"combined":{"tokens":[5,1,0],"cycle":true,"lens":"knowledge.lens_wallet_gap","provenance":"EXPERT_INFERENCE","humans":0,"drift":true,"actions":3,"fun_proven":false,"hypothesis":"After four ticks, bots using the original rules will hold four more tokens than bots using variant B."}
+}

@@ -9,6 +9,7 @@ import {
   TraceabilityManifest,
   TraceabilityReport,
   auditTraceability,
+  inspectDrift,
   validateTraceability,
   type TraceabilityManifestType,
 } from "../src/analysis/traceability.js";
@@ -336,4 +337,27 @@ describe("Explicit design-code traceability", () => {
       auditTraceability(root, manifest, controller.signal),
     ).rejects.toThrow("cancelled by test");
   });
+});
+it("keeps unchanged siblings outside the review set for file drift", async () => {
+  const { root, manifest } = await fixture();
+  const source = manifest.artifacts[2];
+  const extra = { ...source, id: "artifact.unrelated", path: "other.txt" };
+  manifest.artifacts.push(extra);
+  await writeFile(
+    path.join(root, extra.path),
+    "implementation\nfixture second line\n",
+  );
+  await writeFile(path.join(root, source.path), "new implementation");
+  const result = await inspectDrift(root, manifest);
+  expect(result.review).toEqual([
+    {
+      id: source.id,
+      reason: "stale",
+      classification: "fingerprint_changed",
+      inspect_upstream: ["artifact.mechanic", "artifact.requirement"],
+      recheck_downstream: ["artifact.automated_test", "artifact.playtest"],
+    },
+  ]);
+  expect(result.without_mechanic).toEqual(["artifact.unrelated"]);
+  expect(result.without_implementation).toEqual([]);
 });

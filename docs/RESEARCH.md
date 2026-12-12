@@ -1,0 +1,33 @@
+# Research choices and evidence
+
+Checked 2026-12-12. This is a design comparison based on documentation and selected publications. No third-party simulator was installed or benchmarked. Versions below identify the material consulted. Rolling documentation is dated rather than assigned a guessed version.
+
+| Approach and source | What it models and needs | Reproduction, usability and limits | Integration and licensing decision |
+|---|---|---|---|
+| [Machinations framework basics](https://machinations.io/docs/framework-basics), rolling | Stock-flow diagrams, sources, pools, sinks and state-dependent rates. Requires explicit quantities and transfer semantics. | Diagrams aid inspection. A diagram alone cannot reproduce a given schedule or infer player utility. | Commercial service. Use original JSON and explicit order. No dependency or diagram import. |
+| [AnyLogic PLE](https://www.anylogic.com/s/download-free-simulation-software-for-education/), rolling | Agent rules, event processes and aggregate system dynamics. Requires choosing state variables, units, timing and integration assumptions. | A visual editor can mix methods. Reproduction also needs solver and scheduling settings. Excessive for a fixed production chain. | Proprietary with education/evaluation terms. Compare exported totals manually. No runtime redistribution. |
+| [NetLogo 7.0.4 programming guide](https://docs.netlogo.org/programming) | Individual rules on a world of interacting agents. Requires update order and spatial assumptions. | Useful for emergent patterns. Seeds must be paired with runtime versions. Agent order affects results. | Separate modeling language. Review [distribution terms](https://docs.netlogo.org/copyright) for any embedding. Keep as an external reference. |
+| [Mesa stable](https://mesa.readthedocs.io/stable/index.html) | Python agent activation, spatial interactions, collection of observations. Requires policies, populations and parameter distributions. | Explicit schedules support replicated experiments, while validating behavior requires independent data. | Apache 2.0. A separate producer of aggregate observations would suffice. Python is optional. |
+| [SimPy scheduling](https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html), 4.1 development docs | Future event queue with ordered ties. Requires arrival, service and resource policies. | Good for idle intervals, waits and contention. Same-time events still require an explicit order. | [MIT project](https://simpy.readthedocs.io/en/stable/). Defer an event queue until waiting times change an actual design decision. |
+| [fast-check](https://fast-check.dev/docs/introduction/), 4.x stable track | Properties over generated inputs, shrinking counterexamples. Needs domains, preconditions and a reference invariant. | Seed and failing example aid replay. Passing a finite search cannot establish a universal guarantee. | MIT library. Small transfer domains use exhaustive loops here, no new test runtime. |
+| [PCG Benchmark](https://arxiv.org/abs/2503.21474), 2025 abstract | Task-specific representations with quality, diversity and controllability criteria. | A generator must be tested against independent validity checks. A content histogram cannot establish playability. | Research reference only. No dataset or implementation copied. |
+| [NIST exploratory analysis](https://www.itl.nist.gov/div898/handbook/toolaids/pff/eda.pdf), handbook | Describe measurements by location, spread and distribution before inference. Requires units, sampling unit and missing-value policy. | Median of subject medians weights measured subjects equally. It loses within-subject variation. Keep raw records separately. | Independent implementation with explicit interpolation. No reference data bundled. |
+
+**Architecture decision.** A designer comparing two recipes needs a replayable chain from a declared rule to the observed inventory and the next question. A finite tick schedule and the existing state machine cover the first two public cases. The new layer reuses the event order of the single-run simulator and records gross flows, starting stocks and seeds. Economic search reports both algebraic possibilities and actual windows, with separate bounds. There is no general solver for dynamic prices, arbitrary queues, NPC populations or human behavior. Discrete-event and agent-based engines require data and a validation case before adding another semantics. The offline browser uses the same bundled functions in a web worker. It has no project filesystem authority. Local MCP isolates long calculations in short-lived workers. See [measurements](PERFORMANCE.md).
+
+## Small controlled evaluation
+
+Four separate fresh Codex contexts received the same [synthetic task](../examples/evaluation/task.txt), with either no extra information, one knowledge entry, a computation excerpt, or both. All used the session's default model and one response with tools disabled by instruction. The prompt was fixed apart from these packets. There was no fixed token budget, randomized replication, interactive tool selection or human judge. Rebuild the packets with `node scripts/evaluate.mjs --packets`. Use a fresh context per packet, blind the scorer to condition for qualitative assessment, and collect responses keyed by arm. Run `node scripts/evaluate.mjs responses.json` or omit the path to score [these outputs](../examples/evaluation/responses.json).
+
+| Packet | Closed-form fields correct | Exact registry fields | False claim of demonstrated fun |
+|---|---:|---:|---:|
+| None | 6/6 | 0/2 | 0 |
+| Knowledge | 6/6 | 2/2 | 0 |
+| Calculation | 6/6 | 0/2 | 0 |
+| Both | 6/6 | 2/2 | 0 |
+
+All solved the simple arithmetic, drift, cycle, gate and evidence questions. Both missing registry answers were abstentions. Supplying the answer to a lookup checks use of that information, not reasoning quality. There is no demonstrated gain in general design quality. Hypotheses remain unscored. For a stronger study, preregister what counts as an actionable hypothesis, feasible alternative, unsupported causal claim and violation of intent. Hold out models with dormant cycles and ambiguous rules, vary the tool access itself, repeat across seeds and have independent designers score anonymized recommendations.
+
+## Как читать результаты
+
+Сравнение четырёх вариантов подсказки показало, что в простой задаче расчёт всем дался одинаково. База помогла точно назвать линзу и её происхождение. В примере уже содержался нужный идентификатор. По этому опыту нельзя судить о качестве советов или о пользе самостоятельного выбора инструментов агентом. Для этого нужны задачи без готовых подсказок и независимая оценка дизайнеров.

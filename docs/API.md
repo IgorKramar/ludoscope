@@ -1,4 +1,6 @@
-# Программный API LUDOSCOPE 0.7.0
+# Программный API LUDOSCOPE 0.8.0-beta.1
+
+[English API additions, executable examples and client configuration](WORKFLOW.md#api-and-clients).
 
 Основной транспорт — MCP stdio. Дополнительно доступна локальная TypeScript/JavaScript-библиотека. HTTP-сервера нет: для текущих локальных операций он не требуется. Прежние 24 `ludoscope_*` операции сохранены; добавлены 15 запрошенных агентных операций и `publish_analysis`, с инструментом трассировки всего 41 инструмент. Все новые операции имеют строгие схемы аргументов и результатов.
 

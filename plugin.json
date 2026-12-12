@@ -4,7 +4,7 @@
   "version": "0.8.0-beta.1",
   "description": "Game Design Intelligence Engine: локальный анализ игровых систем, моделирование и проектная память.",
   "author": {
-    "name": "LUDOSCOPE contributors"
+    "name": "Igor Kramar and LUDOSCOPE contributors"
   },
   "license": "MIT",
   "keywords": [
