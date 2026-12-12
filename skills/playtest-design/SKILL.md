@@ -44,3 +44,5 @@ Design testable playtest experiments and interpret real CSV or JSON observations
 
 ## 10. Связанные Skills
 experience-design, ux-review, balance-analysis. Загружай следующий Skill только при переходе к соответствующей задаче; не читай всю библиотеку заранее.
+
+Use `ludoscope_summarize_study` for repeated numeric trials with an explicit origin and unit. Require stable pseudonyms. Check how many subjects have no usable measurement. Do not mix units, simulated runs or engineering trials with people. Keep raw comments apart from metrics. Report per-subject medians, group quartiles, potential order effects and missingness before proposing any inferential analysis.

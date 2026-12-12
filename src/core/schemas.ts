@@ -37,9 +37,24 @@ export const Source = z.strictObject({
         .max(20000)
         .optional(),
       content_verified: z.boolean(),
+      coverage: z
+        .enum(["bibliography", "abstract", "selected_sections"])
+        .optional(),
       redistribution: z.literal("metadata_and_original_analysis_only"),
     })
     .optional(),
+});
+const ShortField = z.string().trim().min(1).max(500);
+const Affinities = z.array(z.string().trim().min(1).max(64)).max(16);
+const Inquiry = z.strictObject({
+  data: ShortField,
+  formal_check: ShortField,
+  judgment: ShortField,
+  experiment: ShortField,
+  example: ShortField,
+  counterexample: ShortField,
+  audiences: Affinities,
+  platforms: Affinities,
 });
 export const Entry = z.strictObject({
   id: Id,
@@ -93,6 +108,7 @@ export const Entry = z.strictObject({
     )
     .max(100)
     .optional(),
+  inquiry: Inquiry.optional(),
   selection: z
     .strictObject({
       any_tags: Strings.default([]),
@@ -107,7 +123,7 @@ export const Entry = z.strictObject({
     .optional(),
 });
 export const RegistrySchema = z.strictObject({
-  schema_version: z.enum(["1.0", "1.1"]),
+  schema_version: z.enum(["1.0", "1.1", "1.2"]),
   sources: z.array(Source).max(1000),
   entries: z.array(Entry).max(10000),
 });
@@ -176,6 +192,10 @@ export const NodeType = z.enum([
   "DesignDecision",
 ]);
 export const EdgeType = z.enum([
+  "Unlocks",
+  "Rewards",
+  "CompetesWith",
+  "Balances",
   "Enables",
   "Requires",
   "Produces",

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "stages": {
+      "minItems": 1,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,119}$"
+          },
+          "cost": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "practice": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "requires": {
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,119}$"
+            }
+          },
+          "teaches": {
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,119}$"
+            }
+          },
+          "reward": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "id",
+          "cost",
+          "practice",
+          "requires",
+          "teaches",
+          "reward"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "strategies": {
+      "minItems": 1,
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,119}$"
+          },
+          "initial": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "gain": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "seconds_per_action": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "skills": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{0,119}$"
+            }
+          },
+          "budget_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "id",
+          "initial",
+          "gain",
+          "seconds_per_action",
+          "skills"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "stages",
+    "strategies"
+  ],
+  "additionalProperties": false
+}

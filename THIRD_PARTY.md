@@ -1,5 +1,7 @@
 # Third-party materials
 
+The self-contained Studio includes LUDOSCOPE, Zod and csv-parse notices in the generated HTML. Playwright and Rolldown are development dependencies. The lockfile inventory reports MIT, Apache-2.0, ISC, BSD-2-Clause, BSD-3-Clause and MPL-2.0 (development lightningcss packages). The examples are original abstractions. No game assets, books, recordings or third-party source repositories are included. [Game source scope](docs/GAME-CASES.md).
+
 Оригинальный код, шаблоны и самостоятельно сформулированные записи LUDOSCOPE распространяются по MIT. Это не изменяет лицензии зависимостей и первичных источников.
 
 ## Agent Plugins schemas

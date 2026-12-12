@@ -1,11 +1,15 @@
 # MCP API 1.0
 
-Локальный stdio-сервер на официальном @modelcontextprotocol/sdk. Запуск: `node dist/mcp/index.js`. stdout зарезервирован протоколом. Корень определяется LUDOSCOPE_PROJECT_ROOT или cwd при старте; инструменты не принимают произвольный root. Данные не отправляются в сеть.
+Локальный stdio-сервер на официальном @modelcontextprotocol/sdk. Запуск: `node dist/mcp/index.js`. stdout зарезервирован протоколом. Корень определяется LUDOSCOPE_PROJECT_ROOT или cwd при старте; инструменты не принимают произвольный root. По умолчанию сеть не нужна. Настройка Chronicle описана отдельно.
 
-Ниже описаны 25 операций ядра; новый агентный контракт — в разделе «Агентный API 0.4.0». Каждый input/output строго проверяется Zod. JSON Schema: `schemas/tools/<name>.input.json` и `<name>.output.json`. Успех: `{schema_version:"1.0",operation:<name>,result:<typed result>}`. Ошибка: isError=true и текст JSON `{error:{code,message}}`; ошибки аргументов SDK могут возвращаться до обработчика. Типы данных экспортируются TypeScript-библиотекой.
+Ниже описаны 29 операций ядра; новый агентный контракт — в разделе «Агентный API 0.4.0». Каждый input/output строго проверяется Zod. JSON Schema: `schemas/tools/<name>.input.json` и `<name>.output.json`. Успех: `{schema_version:"1.0",operation:<name>,result:<typed result>}`. Ошибка: isError=true и текст JSON `{error:{code,message}}`; ошибки аргументов SDK могут возвращаться до обработчика. Типы данных экспортируются TypeScript-библиотекой.
 
 | Инструмент | Назначение | Доступ |
 |---|---|---|
+| ludoscope_run_lab | Сравнение моделей, материальный баланс и интервалы роста | read-only |
+| ludoscope_compare_progression | Сравнение затрат времени, ресурсов и требований навыков | read-only |
+| ludoscope_summarize_study | Квартили медиан по отдельным участникам или прогонам | read-only |
+| ludoscope_inspect_map | Зависимости и различия версий графа | read-only |
 | ludoscope_check_traceability | Проверка объявленных связей, SHA-256 файлов и ревизии; не запускает код и тесты. | read-only |
 | ludoscope_knowledge_get | Load specific knowledge entries and source provenance by stable IDs without retrieving full books. Respects disabled sources/schools. | read-only |
 | ludoscope_record_artifact | Preview or explicitly commit a versioned mechanic, hypothesis, experiment, playtest or GDD document. Existing versions are immutable. | preview; explicit commit writes |
@@ -63,7 +67,7 @@ record_artifact и update_graph работают как прежде: preview п
 
 ## Агентный API 0.4.0
 
-Дополнительно зарегистрированы 16 агентных операций: get_capabilities, list_lenses, get_lens, analyze_concept, analyze_mechanic, analyze_game_loop, evaluate_player_agency, analyze_progression, analyze_balance, evaluate_systems, review_gdd, generate_alternatives, formulate_playtest, evaluate_playtest, compare_designs, publish_analysis. Всего 40 инструментов. Они используют самостоятельный предварительный FIP envelope; wrapper старых 24 операций сохранён. Схемы — contracts/fip/v1/operations. Полное описание и MCP-вызов: [docs/API.md](docs/API.md). Текущий standalone сервер не подключает Chronicler; это дополнительная возможность встраиваемого сервера/API.
+Дополнительно зарегистрированы 16 агентных операций: get_capabilities, list_lenses, get_lens, analyze_concept, analyze_mechanic, analyze_game_loop, evaluate_player_agency, analyze_progression, analyze_balance, evaluate_systems, review_gdd, generate_alternatives, formulate_playtest, evaluate_playtest, compare_designs, publish_analysis. Всего 45 инструментов. Они используют самостоятельный предварительный FIP envelope; wrapper старых 24 операций сохранён. Схемы — contracts/fip/v1/operations. Полное описание и MCP-вызов: [docs/API.md](docs/API.md). [Подключение Chronicle](docs/CHRONICLER_INTEGRATION.md) доступно по явной настройке хоста.
 
 ## Трассировка 0.6.0
 

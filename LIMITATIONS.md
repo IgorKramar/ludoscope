@@ -1,4 +1,16 @@
-# Известные ограничения 0.6.0
+# Known limits and migration · 0.8.0-beta.1
+
+Use Node 22.12+ for a source build. Existing project and FIP envelopes remain readable. Registry 1.2 reads 1.0 and 1.1. Imported verified claims without content provenance are excluded from retrieval during merging. Older clients may reject new edge types. Keep your previous profile and a private backup. A new initialization refuses an existing memory directory. Profile YAML aliases are disabled.
+
+The [lab](docs/LAB.md) supports whole stock units, fixed tick order, up to 6 models and 64 seeds. The legacy algebraic search omits fractional or unsafe recipe quantities. Rescale before looking for integer conversions. Timeouts and concurrency can reject calls that previously blocked. [Resource limits](SECURITY.md). The [map](docs/WORKFLOW.md) uses structural heuristics and shows a compact diagram only up to 32 nodes and 100 edges. A table remains available. The [adapters](docs/GAME-CASES.md) handle narrow declarations. Sixteen tailoring recipes were excluded. The isolated power calculation omits spatial routing.
+
+The UI offers five views, local input editing and exports. It does not open a project, authenticate study provenance, display a traceability workspace or write approved decisions. Use CLI for these files. The UI shell is bilingual. Diagnostics, source material and some skills retain their original language. Human studies, complete literature coverage and general agent superiority remain open.
+
+## Ограничения текущей версии
+
+Для сравнения нужны целые запасы в одинаковых единицах. Порядок процессов важен. На карте видны структурные связи, причинность проверяется отдельно. Новые проекты получают случайные идентификаторы. Старые профили сохраняются. Перед обновлением сделай приватную копию памяти. Псевдонимы YAML отключены. Автономный интерфейс не записывает решения в проект. Для этого есть CLI. Поддержка языков в диагностике частичная.
+
+## Историческая справка о версии 0.7.0
 
 Это работающий ограниченный релиз. Полная приёмка 1.0 по исходному ТЗ ещё не заявлена.
 
@@ -18,7 +30,10 @@
 
 - Костер: OCR может содержать ошибки; утверждается проверка только указанных фрагментов. Mastery Analysis обнаруживает структурные пробелы описания и возвращает знания; непустой план не подтверждает обучение. Авторское определение fun ограничено, когнитивные положения требуют отдельной проверки первичных исследований.
 
-- FIP — предварительный локальный профиль, не ратифицированный внешний контракт. Официальный пакет Chronicler и реальный API не доступны; конкретное подключение не проверено. Адаптеры в тестах и demo — in-memory, не удалённый сервис.
+- Ludoscope FIP остаётся предварительным локальным профилем. Optional ChronicleHttpAdapter 0.7.0 отдельно преобразует его в опубликованный Codex Chronicle FIP v1/1.0.0. Проверен реальный изолированный HTTP Collector; это не доказательство подключения пользовательского Collector/Notion. Старые demo используют in-memory порт.
+- HTTP история ограничена 10 страницами по 100 записей на endpoint и 128 KiB на ответ; превышение, неизвестная ссылка или неполная revision-цепочка дают partial. ID должны соответствовать общему подмножеству контрактов. Read-запросы не образуют единую транзакцию между endpoints.
+- Результат эксперимента читается только из immutable completed AgentEvent `experiment.result` с JSON summary `{question,result,data_origin}`. Произвольные legacy отчёты и изменяемые KnowledgeRecord автоматически не считаются результатами. Сохраняется provenance, симуляция не становится наблюдением игрока.
+- Публикация — ограниченная agent_reported projection (первые три findings/hypotheses/recommendations, явные counts и digest полного анализа), не полный документ. Полный JSON сохраняет вызывающий хост в проекте. Нет automatic durable outbox; после неизвестного ACK повторяется тот же сохранённый analysis. Notion, права проекта и выбор экспортируемого содержимого остаются ответственностью хоста.
 - Новый агентный API предоставляет ограниченные структурные/вычислительные операции. review_gdd проверяет классификацию разделов, не семантику текста; альтернативы — конструктивные варианты прототипа с требованиями уточнения, не автономная творческая модель. История отвергнутых вариантов/экспериментов сопоставляется только по ID или точному нормализованному тексту.
 - Агентные операции bounded_sync; job queue и HTTP API не реализованы. Повторная публикация после timeout требует проверки удалённого receipt; exactly-once не гарантируется. Host authorization обязателен, agent_id не удостоверяет личность. Artifact URI не загружаются. Инженерные данные и simulation не являются человеческим плейтестом.
 
@@ -28,3 +43,5 @@
 
 - Трассировка 0.6.0 проверяет явно объявленные связи и исходные байты, а не смысл программы и не факт выполнения тестов. Файлы читаются последовательно; это не транзакционный снимок и не защита от всех конкурентных TOCTOU-атак. Без `revision` Git не вызывается. Dirty state не включает ignored files и внутреннее состояние submodules.
 - Пилот Hydrocraft ограничен хлопковой цепочкой. Игровое время, доступ к станциям, приобретение предметов, загрузка Lua и другие рецепты не смоделированы. Нужны отдельная проверка в Project Zomboid и реальные участники.
+
+The procedural sample field `pattern` reserves `__proto__`. This name cannot round-trip reliably as a result key in the SDK. Rename such a pattern before submission.

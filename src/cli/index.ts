@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { inspectDrift } from "../analysis/traceability.js";
 import { VERSION } from "../core/version.js";
 import { Command } from "commander";
 import path from "node:path";
@@ -18,6 +19,12 @@ import { impact, mermaid } from "../core/graph.js";
 import { simulate, economy, compare } from "../simulation/index.js";
 import { operations, invoke, type OperationName } from "../core/operations.js";
 import { evaluatePlaytest, importPlaytest } from "../analysis/labs.js";
+import {
+  importStudyCsv,
+  summarizeStudy,
+  reviseSection,
+} from "../analysis/research.js";
+import { fileURLToPath } from "node:url";
 const cli = new Command()
   .name("ludoscope")
   .description("Локальные инструменты геймдизайна / Local game design tools")
@@ -40,14 +47,65 @@ cli
   .action(async (p) =>
     print(await scan(path.resolve(p ?? cli.opts().project))),
   );
+cli
+  .command("lab <file>")
+  .description(
+    "Run a bounded scenario comparison. Save a create-only local result with --save <id>",
+  )
+  .option("--save <id>")
+  .action(async (file, o) => {
+    const result = await invoke("ludoscope_run_lab", await json(file), store());
+    if (o.save) {
+      await store().profile();
+      const id = Mechanic.shape.id.parse(o.save);
+      await createFile(
+        store().root,
+        `.ludoscope/reports/${id}.json`,
+        JSON.stringify(result) + "\n",
+      );
+    }
+    print(result);
+  });
+cli
+  .command("study <file>")
+  .description("Read a Study JSON or CSV with explicit --origin and --unit")
+  .option("--origin <kind>")
+  .option("--unit <unit>")
+  .action(async (file, o) => {
+    const input = file.endsWith(".csv")
+      ? importStudyCsv(await readBounded(store().root, file), o.origin, o.unit)
+      : await json(file);
+    print(summarizeStudy(input));
+  });
+cli
+  .command("revise <patch>")
+  .description("Preview a section change as a new document draft")
+  .action(async (file) => {
+    const p = await json(file);
+    print(reviseSection(p.document, p.heading, p.expected, p.replacement));
+  });
+cli
+  .command("studio")
+  .description("Print the local path of the offline Design Studio")
+  .action(() =>
+    print(fileURLToPath(new URL("../studio.html", import.meta.url))),
+  );
 cli.command("context").action(async () => print(await store().context()));
 cli
   .command("trace <manifest-file>")
+  .option(
+    "--impact",
+    "Show declared upstream intent and downstream recheck candidates",
+  )
   .description(
     "Audit read-only project bindings; manifest is relative to the current working directory",
   )
-  .action(async (file) => {
+  .action(async (file, o) => {
     const manifest = JSON.parse(await readBounded(process.cwd(), file));
+    if (o.impact) {
+      print(await inspectDrift(store().root, manifest));
+      return;
+    }
     print(await invoke("ludoscope_check_traceability", { manifest }, store()));
   });
 const knowledge = cli.command("knowledge");
@@ -243,7 +301,7 @@ cli
   .command("tool <name> <input-file>")
   .description("Invoke a typed core operation with JSON arguments")
   .action(async (name, file) => {
-    if (!(name in operations)) throw new Error("Unknown tool");
+    if (!Object.hasOwn(operations, name)) throw new Error("Unknown tool");
     print(await invoke(name as OperationName, await json(file), store()));
   });
 try {

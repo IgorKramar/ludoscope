@@ -105,10 +105,10 @@ export function narrative(input: unknown) {
     ensure(!ids.has(e.id), "DUPLICATE", e.id);
     ids.add(e.id);
     for (const key of [...Object.keys(e.requires), ...Object.keys(e.effects)])
-      ensure(key in d.initial, "REFERENCE", key);
+      ensure(Object.hasOwn(d.initial, key), "REFERENCE", key);
   }
   for (const key of Object.keys(d.canon))
-    ensure(key in d.initial, "REFERENCE", key);
+    ensure(Object.hasOwn(d.initial, key), "REFERENCE", key);
   const key = (s: Record<string, boolean>) =>
     JSON.stringify(
       Object.keys(s)
@@ -145,9 +145,9 @@ export function narrative(input: unknown) {
   return {
     claim_type: "MODEL_RESULT",
     explored_states: seen.size,
-    unreachable_events: d.events
-      .filter((e) => !enabled.has(e.id))
-      .map((e) => e.id),
+    unreachable_events: truncated
+      ? []
+      : d.events.filter((e) => !enabled.has(e.id)).map((e) => e.id),
     canon_violations: violations,
     truncated,
     limitations: [
@@ -160,7 +160,10 @@ export const Content = z.strictObject({
     .array(
       z.strictObject({
         id: Id,
-        pattern: Text,
+        pattern: Text.refine(
+          (value) => value !== "__proto__",
+          "Reserved pattern name",
+        ),
         valid: z.boolean(),
         reachable: z.boolean(),
         solvable: z.boolean(),
@@ -173,7 +176,7 @@ export const Content = z.strictObject({
 });
 export function procedural(input: unknown) {
   const d = Content.parse(input);
-  const counts: Record<string, number> = {};
+  const counts: Record<string, number> = Object.create(null);
   for (const s of d.samples) counts[s.pattern] = (counts[s.pattern] ?? 0) + 1;
   return {
     claim_type: "MODEL_RESULT",
@@ -195,6 +198,12 @@ export function procedural(input: unknown) {
     ],
   };
 }
+function scaledMean(xs: number[]) {
+  const scale = Math.max(...xs.map(Math.abs));
+  return scale
+    ? scale * (xs.reduce((s, x) => s + x / scale, 0) / xs.length)
+    : 0;
+}
 export function evaluatePlaytest(input: unknown) {
   const rows = z.array(Observation).min(1).max(10000).parse(input);
   const participants = new Set(rows.map((r) => r.participant));
@@ -212,7 +221,7 @@ export function evaluatePlaytest(input: unknown) {
           participants: new Set(rs.map((r) => r.participant)).size,
           min: Math.min(...xs),
           max: Math.max(...xs),
-          mean: xs.reduce((a, b) => a + b, 0) / xs.length,
+          mean: scaledMean(xs),
         },
       ];
     }),

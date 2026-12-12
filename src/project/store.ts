@@ -1,6 +1,13 @@
 import path from "node:path";
-import { readdir, lstat, realpath } from "node:fs/promises";
-import { createHash } from "node:crypto";
+import {
+  readdir,
+  lstat,
+  realpath,
+  mkdtemp,
+  rename,
+  rm,
+} from "node:fs/promises";
+import { createHash, randomUUID } from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { parse, stringify } from "yaml";
@@ -29,9 +36,7 @@ export class ProjectStore {
     const name = path.basename(await realpath(this.root));
     const profile = Project.parse({
       schema_version: "1.0",
-      id:
-        "project." +
-        createHash("sha256").update(name).digest("hex").slice(0, 12),
+      id: "project." + randomUUID(),
       name,
       language,
       mode: "design",
@@ -40,31 +45,55 @@ export class ProjectStore {
       requirements: [],
       canon: [],
     });
-    await createFile(this.root, ".ludoscope/project.yaml", stringify(profile));
-    await createFile(
-      this.root,
-      ".ludoscope/design-graph.json",
-      JSON.stringify({ schema_version: "1.0", nodes: [], edges: [] }, null, 2),
+    const dest = await contained(this.root, ".ludoscope");
+    ensure(
+      !(await lstat(dest).catch((err) => {
+        if (err.code === "ENOENT") return null;
+        throw err;
+      })),
+      "EXISTS",
+      "Project memory already exists. Inspect it before initializing.",
     );
-    await createFile(
-      this.root,
-      ".ludoscope/vision.md",
-      language === "ru"
-        ? "# Игровое видение\n\nСтатус: черновик. Определите опыт, аудиторию и ограничения.\n"
-        : "# Game vision\n\nStatus: draft. Define experience, audience and constraints.\n",
+    const staging = await mkdtemp(
+      path.join(await realpath(this.root), ".ludoscope-init-"),
     );
-    await createFile(
-      this.root,
-      ".ludoscope/principles.md",
-      language === "ru"
-        ? "# Принципы\n\nУтверждённых принципов пока нет.\n"
-        : "# Principles\n\nNo approved principles yet.\n",
-    );
+    try {
+      await createFile(staging, "project.yaml", stringify(profile));
+      await createFile(
+        staging,
+        "design-graph.json",
+        JSON.stringify(
+          { schema_version: "1.0", nodes: [], edges: [] },
+          null,
+          2,
+        ),
+      );
+      await createFile(
+        staging,
+        "vision.md",
+        language === "ru"
+          ? "# Игровое видение\n\nСтатус: черновик. Определите опыт, аудиторию и ограничения.\n"
+          : "# Game vision\n\nStatus: draft. Define experience, audience and constraints.\n",
+      );
+      await createFile(
+        staging,
+        "principles.md",
+        language === "ru"
+          ? "# Принципы\n\nУтверждённых принципов пока нет.\n"
+          : "# Principles\n\nNo approved principles yet.\n",
+      );
+      await rename(staging, dest);
+    } catch (error) {
+      await rm(staging, { recursive: true, force: true });
+      throw error;
+    }
     return profile;
   }
   async profile() {
     return Project.parse(
-      parse(await readBounded(this.root, ".ludoscope/project.yaml")),
+      parse(await readBounded(this.root, ".ludoscope/project.yaml"), {
+        maxAliasCount: 0,
+      }),
     );
   }
   async graph() {

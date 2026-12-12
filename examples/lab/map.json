@@ -1,0 +1,93 @@
+{
+  "graph": {
+    "schema_version": "1.0",
+    "nodes": [
+      {
+        "id": "mine",
+        "label": "mine",
+        "type": "Mechanic",
+        "files": [
+          "examples/lab/workshop.json"
+        ]
+      },
+      {
+        "id": "ore",
+        "label": "ore",
+        "type": "Resource",
+        "files": [
+          "examples/lab/workshop.json"
+        ]
+      },
+      {
+        "id": "smelt",
+        "label": "smelt",
+        "type": "Mechanic",
+        "files": [
+          "examples/lab/workshop.json"
+        ]
+      },
+      {
+        "id": "ingot",
+        "label": "ingot",
+        "type": "Resource",
+        "files": [
+          "examples/lab/workshop.json"
+        ]
+      },
+      {
+        "id": "forge",
+        "label": "forge",
+        "type": "Mechanic",
+        "files": [
+          "examples/lab/workshop.json"
+        ]
+      },
+      {
+        "id": "tool",
+        "label": "tool",
+        "type": "Resource",
+        "files": [
+          "examples/lab/workshop.json"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "mine",
+        "to": "ore",
+        "type": "Produces",
+        "status": "MODEL_RESULT",
+        "evidence": "workshop.json · both models"
+      },
+      {
+        "from": "smelt",
+        "to": "ore",
+        "type": "Consumes",
+        "status": "MODEL_RESULT",
+        "evidence": "workshop.json · both models"
+      },
+      {
+        "from": "smelt",
+        "to": "ingot",
+        "type": "Produces",
+        "status": "MODEL_RESULT",
+        "evidence": "workshop.json · both models"
+      },
+      {
+        "from": "forge",
+        "to": "ingot",
+        "type": "Consumes",
+        "status": "MODEL_RESULT",
+        "evidence": "workshop.json · both models"
+      },
+      {
+        "from": "forge",
+        "to": "tool",
+        "type": "Produces",
+        "status": "MODEL_RESULT",
+        "evidence": "workshop.json · both models"
+      }
+    ]
+  },
+  "changed": "ore"
+}

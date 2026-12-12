@@ -1,6 +1,6 @@
 {
   "name": "ludoscope",
-  "version": "0.6.0",
+  "version": "0.8.0-beta.1",
   "description": "Local game design intelligence tools for Codex",
   "type": "module",
   "license": "MIT",
@@ -14,7 +14,9 @@
     ".": "./dist/index.js",
     "./api": "./dist/integration/api.js",
     "./contracts/fip/v1": "./dist/integration/contracts.js",
-    "./adapters/chronicler": "./dist/integration/chronicler.js"
+    "./adapters/chronicler": "./dist/integration/chronicler.js",
+    "./adapters/chronicle-http": "./dist/integration/chronicle-http.js",
+    "./adapters/chronicle-host": "./dist/integration/chronicle-host.js"
   },
   "files": [
     "dist",
@@ -34,7 +36,7 @@
     "contracts"
   ],
   "scripts": {
-    "build": "tsc && node scripts/schemas.mjs",
+    "build": "tsc && node scripts/schemas.mjs && node scripts/studio.mjs",
     "test": "vitest run",
     "check": "npm run build && npm test && node scripts/verify-package.mjs && node scripts/check-docs.mjs",
     "start": "node dist/cli/index.js",
@@ -42,7 +44,9 @@
     "prepack": "npm run build",
     "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"scripts/*.mjs\"",
     "demo": "node scripts/demo.mjs",
-    "pilot:hydrocraft": "node scripts/hydrocraft-pilot.mjs"
+    "pilot:hydrocraft": "node scripts/hydrocraft-pilot.mjs",
+    "test:studio": "node scripts/test-studio.mjs",
+    "lab": "node dist/cli/index.js lab examples/lab/workshop.json"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
@@ -54,7 +58,9 @@
   "devDependencies": {
     "@types/node": "^24.0.0",
     "ajv": "^8.17.0",
+    "playwright": "1.65.2",
     "prettier": "^3.9.10",
+    "rolldown": "1.2.14",
     "typescript": "^5.9.0",
     "vitest": "^5.0.5"
   },
@@ -72,5 +78,6 @@
     "mcp",
     "simulation",
     "agent-tools"
-  ]
+  ],
+  "author": "Igor Kramar"
 }

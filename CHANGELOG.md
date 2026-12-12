@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0-beta.1 · 2026-12-12 · unpublished
+
+Adds an offline bilingual Studio, seeded economic comparisons, isolated MCP calculations, progression gates, subject-level summaries, contextual lens protocols, map comparison and two static adapters. New project memory uses random IDs and staged initialization. Existing profiles remain unchanged. See [migration and limits](LIMITATIONS.md), [workflow](docs/WORKFLOW.md) and [verification](docs/verification-0.8.md).
+
+## 0.7.0 — optional Chronicle HTTP adapter
+
+- Опубликованный HTTP FIP v1: scoped capabilities/read, latest decision revisions, explicit experiment result convention и проверенный ACK.
+- Standalone MCP получает optional доверенную host configuration; default deny записи сохранён.
+- Детерминированная ограниченная projection, idempotent retry после потерянного ACK; гипотезы не становятся доказательствами.
+- Изолированный настоящий Collector smoke и протокольные проверки; Notion и deployment не входят в библиотеку.
+
 ## 0.6.0 — 2026-10-31
 
 Добавлена read-only трассировка: строгий manifest и результат, SHA-256 исходных байтов, диапазоны строк, контроль ссылок и ревизии, частичное покрытие цепочек и лимиты чтения. Библиотека, CLI `trace`, MCP `ludoscope_check_traceability` и генерируемые схемы используют общее ядро. Всего 41 MCP-инструмент; FIP-контракт сохранён.

@@ -1,0 +1,12 @@
+{
+ "stages":[
+ {"id":"quarry","cost":4,"practice":2,"teaches":["mining"],"requires":[],"reward":2},
+ {"id":"furnace","cost":8,"practice":3,"teaches":["smelting"],"requires":["mining"],"reward":2},
+ {"id":"forge","cost":32,"practice":2,"teaches":[],"requires":["smelting"],"reward":1}
+ ],
+ "strategies":[
+ {"id":"steady","initial":0,"gain":1,"seconds_per_action":4,"skills":[]},
+ {"id":"short_session","initial":0,"gain":1,"seconds_per_action":4,"skills":[],"budget_seconds":100},
+ {"id":"upgrade","initial":0,"gain":2,"seconds_per_action":5,"skills":[]}
+ ]
+}

@@ -1,6 +1,8 @@
 # Архитектура
 
-Версия пакета 0.6.0. Knowledge Registry 1.1 (чтение 1.0 сохранено); проектные и MCP envelope-контракты 1.0. Архитектурные решения и проверенные официальные спецификации: [ADR](docs/architecture/decisions.md).
+[Current execution and model decisions](docs/RESEARCH.md) · [Isolation and recovery](SECURITY.md). Browser and Node workers use the same validated models. The browser has no project store. Earlier sections describe the evolution of the API.
+
+Версия пакета 0.8.0-beta.1. Knowledge Registry 1.2 (чтение 1.0 сохранено); проектные и MCP envelope-контракты 1.0. Архитектурные решения и проверенные официальные спецификации: [ADR](docs/architecture/decisions.md).
 
 ```mermaid
 flowchart TD

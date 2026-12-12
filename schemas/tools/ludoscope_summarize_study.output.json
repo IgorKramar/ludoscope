@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "origin": {
+      "type": "string",
+      "enum": [
+        "simulation",
+        "engineering_test",
+        "human_playtest"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "participants": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "subjects": {
+      "type": "number"
+    },
+    "rows": {
+      "type": "number"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,119}$"
+          },
+          "metric": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,119}$"
+          },
+          "rows": {
+            "type": "number"
+          },
+          "missing": {
+            "type": "number"
+          },
+          "measured_subjects": {
+            "type": "number"
+          },
+          "distribution": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "number",
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "q25": {
+                    "type": "number",
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "median": {
+                    "type": "number",
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "q75": {
+                    "type": "number",
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "max": {
+                    "type": "number",
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  }
+                },
+                "required": [
+                  "min",
+                  "q25",
+                  "median",
+                  "q75",
+                  "max"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "scenario",
+          "metric",
+          "rows",
+          "missing",
+          "measured_subjects",
+          "distribution"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "origin",
+    "unit",
+    "participants",
+    "subjects",
+    "rows",
+    "groups",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

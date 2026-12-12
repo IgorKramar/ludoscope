@@ -1,3 +1,12 @@
+import { LabInput, runLab } from "../simulation/lab.js";
+import {
+  Progression,
+  Study,
+  compareProgression,
+  summarizeStudy,
+} from "../analysis/research.js";
+import { MapInput, inspectMap } from "../analysis/map.js";
+import { isolated, isolatedNames } from "../simulation/isolated.js";
 import { resultSchemas } from "./results.js";
 import {
   TraceabilityManifest,
@@ -59,6 +68,26 @@ function operation<S extends z.ZodType, R>(
   return { description, input, run, write };
 }
 export const operations = {
+  ludoscope_inspect_map: operation(
+    "Compare graph versions and trace possible impact, missing references and prerequisite cycles.",
+    MapInput,
+    (a) => inspectMap(a),
+  ),
+  ludoscope_run_lab: operation(
+    "Compare integer-stock economies across common seeds and inspect realized flows and bounded growth windows.",
+    LabInput,
+    (a) => runLab(a),
+  ),
+  ludoscope_compare_progression: operation(
+    "Compare fixed-income paths through ordered cost, time and skill gates.",
+    Progression,
+    (a) => compareProgression(a),
+  ),
+  ludoscope_summarize_study: operation(
+    "Describe distributions of subject medians by scenario and metric, without inferring human evidence.",
+    Study,
+    (a) => summarizeStudy(a),
+  ),
   ludoscope_check_traceability: operation(
     "Read-only audit of declared requirement-to-evidence chains, file fingerprints and pinned revision. Does not run tests or prove implementation semantics.",
     z.strictObject({ manifest: TraceabilityManifest }),
@@ -154,10 +183,16 @@ export const operations = {
     },
   ),
   ludoscope_get_lenses: operation(
-    "Select original lenses by query, tags, genre and stage; bind questions to named system.",
+    "Rank lenses by topic, goals, audience and platform or request lens_ids in order. Project exclusions and applicability still apply.",
     z.strictObject({
       query: Text,
       system: Text,
+      audience: z.string().max(1000).optional(),
+      platform: z.string().max(200).optional(),
+      author_goals: z.array(z.string().max(1000)).max(20).optional(),
+      lens_ids: z.array(Id).min(1).max(10).optional(),
+      limit: z.number().int().min(1).max(10).optional(),
+      language: z.enum(["en", "ru"]).optional(),
       tags: Strings.default([]),
       genre: Text.optional(),
       stage: Text.optional(),
@@ -168,6 +203,7 @@ export const operations = {
       const p = await s.profile();
       return selectLenses(await projectRegistry(s.root), {
         ...a,
+        language: a.language ?? p.language,
         mode: a.mode ?? p.mode,
         disabled_sources: p.disabled_sources,
         disabled_schools: p.disabled_schools,
@@ -369,8 +405,12 @@ export async function invoke(
   name: OperationName,
   input: unknown,
   store: ProjectStore,
+  signal?: AbortSignal,
 ) {
+  if (!Object.hasOwn(operations, name)) throw new Error("Unknown operation");
   const op = operations[name];
+  if (isolatedNames.has(name))
+    return resultSchemas[name].parse(await isolated(name, input, signal));
   const parsed = op.input.parse(input);
   const result = await (op.run as (arg: never, s: ProjectStore) => unknown)(
     parsed as never,

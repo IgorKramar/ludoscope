@@ -1,49 +1,45 @@
 ![LUDOSCOPE](docs/assets/ludoscope.svg)
 
-[English](README.en.md) · [Портфолио](docs/PORTFOLIO.md) · [API](docs/API.md) · [Ограничения](LIMITATIONS.md)
+[Русский](README.ru.md) · [API](docs/API.md) · [Architecture](ARCHITECTURE.md) · [Limitations](LIMITATIONS.md)
 
 # LUDOSCOPE
 
-**Game Design Intelligence Engine** — локальный open-source плагин Codex для проектирования игрового опыта, анализа правил, воспроизводимых моделей и проектной памяти.
+**Game Design Intelligence Engine** — a local game-design toolkit for Codex and other agents. Explore mechanics, inspect dependencies, run seeded models and retain the evidence behind a design decision.
 
-Рабочая версия **0.6.0**. 17 Skills, 41 MCP-инструментов и общее ядро TypeScript. Русский язык — основной; поддержка английского частичная. [Состав и история версий](CHANGELOG.md) · [Проверка 0.6.0](docs/verification-0.6.0.md).
+**0.8.0-beta.1** · Igor Kramar · MIT · 17 skills · 45 MCP tools
 
-## Попробовать за один запуск
+## Does more ore mean more tools?
 
-Нужны Node.js 22+ и npm. CI проверяет Node.js 22 и 24 на Linux.
+Across 16 seeds, doubling mining attempts raised mean output from 8.5 to 12.875 tools. Ore crossed its storage warning in 15 of the 16 assisted runs. With a single furnace, 40 ticks can supply at most 13 tools. Change the furnace rate and inspect the next constraint yourself.
+
+![Offline Studio comparing two production scenarios](docs/assets/workshop.png)
+
+Open `dist/studio.html` after building, or run `npm run lab`. No local server, model key or game client is needed. [Start a study](docs/WORKFLOW.md) · [Economy lab](docs/LAB.md) · [Knowledge and lenses](docs/KNOWLEDGE-REVIEW.md) · [Game cases](docs/GAME-CASES.md) · [Release evidence](docs/verification-0.8.md) · [Social preview](docs/assets/social.svg) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md)
+
+
+## Try the complete demonstration
+
+Node.js 22.12+ and npm are required. CI runs on Node.js 22 and 24 on Linux.
 
 ```sh
-git clone https://github.com/IgorKramar/ludoscope.git
+git clone --branch codex/ludo-road https://github.com/IgorKramar/ludoscope.git
 cd ludoscope
 npm ci --ignore-scripts
 npm run check
 npm run demo
 ```
 
-Демо создаёт временный игровой проект и отдельную папку результатов: `report.md`, `analysis.md`, `data.json`, `manifest.json`. В консоли появится путь к отчёту. Оно сравнивает две ресурсные модели, передаёт реальные результаты симулятора в агентный API и проверяет сохранение контекста между итерациями.
+The demo creates an isolated game project and a separate output directory. It produces `report.md`, `analysis.md`, `data.json` and `manifest.json` with checksums. It uses actual simulator output, preserves project/task identity through analysis and revision, and never changes the bundled fixtures.
 
 ```sh
-# Сохранить результат в выбранную НОВУЮ папку:
-npm run demo -- --output /tmp/ludoscope-demo
+npm run demo -- --output ./ludoscope-demo
 ```
 
-[Разбор демо](docs/DEMO.md) объясняет условия модели и границы вывода. Для каждого запуска используйте новую папку либо не указывайте `--output`.
+The chosen output directory must be new. Omit `--output` for a fresh temporary directory on every run. The demo report is Russian; structured API identifiers remain English.
 
-## Пилот на реальном моде
+## Install in Codex
 
-Для кейса на реальных исходниках доступен [пилот Hydrocraft Reinvented](examples/hydrocraft-pilot/README.md): рецепты, возвраты инструментов через Lua-callback, четыре сценария и отчёт. Без исходников запуск проверяет модель офлайн:
-
-```sh
-npm run pilot:hydrocraft
-# При наличии отдельной копии закреплённой ревизии мода:
-npm run pilot:hydrocraft -- --source ../hydrocraft-readonly
-```
-
-Мод остаётся без изменений. [Трассировка](docs/TRACEABILITY.md) обнаруживает устаревшие привязки и явно показывает отсутствие подтверждённых тестов или плейтестов.
-
-## Установка в Codex
-
-После сборки зарегистрируйте локальный каталог как marketplace:
+Build first, then register the absolute repository path:
 
 ```sh
 codex plugin marketplace add /absolute/path/to/ludoscope
@@ -51,80 +47,71 @@ codex plugin add ludoscope@ludoscope-local
 codex plugin list --json
 ```
 
-Формат локальной установки проверен на Codex CLI 0.159.2 в [отчёте 0.4.0](docs/verification-0.4.0.md). Новые CI-проверки отдельно проверяют установленный npm-пакет и MCP, а не интерфейс каждой версии Codex.
+Local plugin installation was verified with Codex CLI 0.159.2 in the [0.4.0 verification record](docs/verification-0.4.0.md). Current CI separately verifies the npm-installed package and real MCP calls. It does not test every Codex client version or desktop UI.
 
-Codex копирует каталог вместе с готовым `dist/` и зависимостями. После обновления исходников пересоберите и переустановите плагин. Marketplace описан в `.agents/plugins/marketplace.json`.
-
-Откройте игровой репозиторий как рабочий каталог Codex. Инициализировать память можно через CLI:
-
-```sh
-node /absolute/path/to/ludoscope/dist/cli/index.js --project /absolute/path/to/game init
-```
-
-`init` создаёт `.ludoscope/` и отказывается заменять существующие файлы. Для повторного открытия используйте `context`.
-
-Альтернатива — подключить только MCP-инструменты:
+Codex installs a copy containing `dist/` and dependencies. Rebuild and reinstall after updating. Start Codex in your game repository, or explicitly set the MCP project root:
 
 ```sh
 codex mcp add ludoscope --env LUDOSCOPE_PROJECT_ROOT=/absolute/path/to/game -- node /absolute/path/to/ludoscope/dist/mcp/index.js
 ```
 
-Полный плагин также включает Skills. В отдельном MCP-подключении Skills подключаются по правилам клиента. Корень MCP задаётся при запуске и не выбирается произвольным аргументом инструмента.
-
-## Работа с механикой
-
-> LUDOSCOPE, хочу добавить голод. Помоги сделать его источником решений, а не раздражающим таймером.
-
-Skill собирает цели автора и ограничения, выбирает знания и инструменты. Ядро проверяет структуру механики, зависимости и явно заданные числа. Codex разрабатывает варианты с компромиссами, гипотезами и планом проверки.
+Standalone MCP supplies tools; the full plugin also supplies Skills. Initialize a new game's memory:
 
 ```sh
-# Файлы mechanic.json и economy.json относятся к вашему игровому проекту.
-node /absolute/path/to/ludoscope/dist/cli/index.js --project /absolute/path/to/game scan
-node /absolute/path/to/ludoscope/dist/cli/index.js --project /absolute/path/to/game analyse mechanic mechanic.json
-node /absolute/path/to/ludoscope/dist/cli/index.js --project /absolute/path/to/game simulate economy.json
-node /absolute/path/to/ludoscope/dist/cli/index.js --project /absolute/path/to/game report mechanic.json --output .ludoscope/reports/mechanic.md
+node /absolute/path/to/ludoscope/dist/cli/index.js --project /absolute/path/to/game init --language en
 ```
 
-Примеры входных данных: [четыре демонстрационных проекта](examples/README.md). Аналитические операции читают данные; команда `report --output` явно сохраняет отчёт. Решение сначала просматривается, затем сохраняется по явному намерению:
+Use `context` to reopen an initialized project. `init` refuses to overwrite existing files. Decisions use preview followed by explicit `--commit`.
 
-```sh
-node /absolute/path/to/ludoscope/dist/cli/index.js --project /absolute/path/to/game decision decision.json
-node /absolute/path/to/ludoscope/dist/cli/index.js --project /absolute/path/to/game decision decision.json --commit
-node /absolute/path/to/ludoscope/dist/cli/index.js --project /absolute/path/to/game context
+## Use the agent API
+
+```js
+import { LudoscopeAgentApi } from "ludoscope/api";
+
+const api = await LudoscopeAgentApi.create();
+const analysis = await api.call("analyze_concept", {
+  request: {
+    api_version: "1.0",
+    request_id: "request.route",
+    project_id: "project.puzzle",
+    task_id: "task.route",
+    timestamp: new Date().toISOString(),
+    status: "submitted",
+    context: {
+      subject: "Route selection",
+      author_goals: ["Discover a spatial rule"],
+      creative_principles: ["Only three rules"],
+      constraints: ["No character progression"]
+    }
+  },
+  concept: "Choose a route using visible spatial clues."
+});
+console.log(analysis.markdown);
 ```
 
-Формат решения показан в [фикстуре](tests/fixtures/decision.json). Утверждённые записи не перезаписываются.
+Run package imports from a consumer project with LUDOSCOPE installed, or use the built local module in repository scripts. [API reference](docs/API.md) · [Executable MCP client](examples/world-forge/mcp-client.mjs).
 
-## Возможности
+An unconfigured Chronicler yields explicit incomplete history and a `partial` analysis. The local analysis still runs. FIP is a provisional profile; remote publication needs both explicit intent and host authorization.
 
-| Область | Реализация |
+## What you can inspect
+
+The [Hydrocraft pilot](examples/hydrocraft-pilot/README.md) links pinned recipe and callback files to an original stock-flow model. `npm run pilot:hydrocraft` runs offline; add `-- --source /path/to/pinned-checkout` to verify source fingerprints. The mod remains unchanged. [Traceability](docs/TRACEABILITY.md) reports stale bindings and incomplete declared evidence chains; it does not run game tests or authenticate playtests.
+
+| Area | Implementation |
 | :--- | :--- |
-| Знания | 19 источников, 208 записей, поиск без API-ключа, контекстные линзы |
-| Механики | Цели, действия, правила, состояния, выбор, зависимости и риски |
-| Системы | Граф влияния, feedback components, Mermaid, ограниченные проверки циклов |
-| Модели | Ресурсный баланс, seed, инварианты, Monte Carlo, чувствительность |
-| Исследования | Эксперименты, CSV/JSON, измерения отдельно от субъективных отзывов |
-| Память | Профиль, vision, principles, версии артефактов и Decision Records |
-| Агентный API | 16 FIP-операций поверх общего ядра; ещё 25 операций ядра |
-| Документы | Markdown/JSON, GDD и 30 шаблонов на ru/en |
+| Knowledge | 221 entries, 23 sources, contextual lenses and provenance |
+| Systems | Dependency graphs, resource models, invariants and sensitivity |
+| Research | Experiment plans, imported observations, linked measurement criteria |
+| Memory | Profiles, versioned artifacts and immutable decision records |
+| Integration | CLI, typed API, strict MCP input/output schemas |
+| Quality | Node 22/24 CI, regression tests, stdio MCP and installed-package checks |
 
-[Практический Mastery Analysis](docs/knowledge/koster-worked-mastery.md) · [WORLD FORGE цикл](docs/WORLD_FORGE_INTEGRATION.md).
+## Evidence and boundaries
 
-## На чём основаны выводы
+Hypotheses, source summaries, model results, engineering tests and player observations remain distinct. Multiple criteria for one hypothesis are evaluated conjunctively; repeated rows do not count as additional participants. Reference validation rejects conflicting evidence IDs and preserves artifact links across revisions.
 
-Источники, проектные факты, результаты моделей, наблюдения плейтестов и гипотезы имеют разные статусы. Версия 0.5.0 проверяет целостность ссылок и не допускает тихой замены разных записей под одним ID. Несколько критериев одной гипотезы образуют совместное условие: должны выполниться все.
+A simulation checks specified rules. Real players are needed to evaluate experience. Knowledge coverage is selective; full commercial books and OCR are not distributed. Some diagnostics and the demo narrative remain Russian. See [knowledge provenance](KNOWLEDGE.md) and [known limitations](LIMITATIONS.md).
 
-Реестр содержит самостоятельные пересказы выбранных доступных фрагментов Шелла, Сильвестра, Костера и открытых материалов. Методы и линзы отделены от авторских положений. Полные книги и OCR не публикуются. [Происхождение знаний](KNOWLEDGE.md).
+[Testing](TESTING.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md).
 
-Базовый продукт работает локально без обязательных API-ключей, телеметрии и сети во время анализа. Сеть нужна при первоначальной установке зависимостей.
-
-## Документация
-
-| Начало работы | Инженерные контракты | Методология |
-| :--- | :--- | :--- |
-| [Демо](docs/DEMO.md) | [Архитектура](ARCHITECTURE.md) | [Знания](KNOWLEDGE.md) |
-| [Skills](SKILLS.md) | [API](docs/API.md) · [MCP](MCP.md) | [Анализ](METHODOLOGY.md) |
-| [Портфолио-кейс](docs/PORTFOLIO.md) | [Chronicler](docs/CHRONICLER_INTEGRATION.md) | [Симуляция](SIMULATION.md) |
-| [Roadmap](ROADMAP.md) | [Расширения](EXTENDING.md) | [Тестирование](TESTING.md) |
-
-MIT для оригинального кода и самостоятельно написанных материалов. Права сторонних источников сохраняются: [THIRD_PARTY.md](THIRD_PARTY.md). [CONTRIBUTING.md](CONTRIBUTING.md).
+MIT for original code and independently written material. Third-party rights remain with their owners.

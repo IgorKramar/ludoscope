@@ -1,0 +1,35 @@
+{
+  "seeds": [7],
+  "models": [
+    {
+      "id": "market",
+      "steps": 4,
+      "seed": 7,
+      "initial": { "token": 1, "item": 0 },
+      "processes": [
+        { "id": "buy", "inputs": { "token": 1 }, "outputs": { "item": 1 } },
+        { "id": "sell", "inputs": { "item": 1 }, "outputs": { "token": 2 } }
+      ]
+    },
+    {
+      "id": "break_even",
+      "steps": 4,
+      "seed": 7,
+      "initial": { "token": 1, "item": 0 },
+      "processes": [
+        { "id": "buy", "inputs": { "token": 1 }, "outputs": { "item": 1 } },
+        { "id": "sell", "inputs": { "item": 1 }, "outputs": { "token": 1 } }
+      ]
+    },
+    {
+      "id": "locked",
+      "steps": 4,
+      "seed": 7,
+      "initial": { "token": 0, "item": 0 },
+      "processes": [
+        { "id": "buy", "inputs": { "token": 1 }, "outputs": { "item": 1 } },
+        { "id": "sell", "inputs": { "item": 1 }, "outputs": { "token": 2 } }
+      ]
+    }
+  ]
+}

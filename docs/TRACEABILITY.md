@@ -182,3 +182,9 @@ Build LUDOSCOPE, then run `node dist/cli/index.js --project /path/to/game trace 
 The audit verifies declared links, full-file hashes, optional line ranges and an optional Git revision. It does not execute tests or establish semantic correctness. `complete` means the declared coverage and file checks passed; it does not prove a successful playtest or an enjoyable game.
 
 [Архитектура](../ARCHITECTURE.md) · [MCP](../MCP.md) · [Ограничения](../LIMITATIONS.md)
+
+## Review after a change
+
+Run `ludoscope --project GAME trace manifest.json --impact` or call `inspectDrift(root, manifest)`. For every changed or unverifiable binding, review the upstream declarations and the downstream implementation or evidence candidates separately. An unchanged test file can still warrant a rerun. Missing links mean the manifest has no declared neighbor at that stage. A byte difference is a confirmed fingerprint change, not by itself a semantic mismatch. Read revision status separately. [Two narrowly scoped game adapters](GAME-CASES.md) add rule-level evidence.
+
+Ключ `--impact` показывает, какие исходные требования стоит перечитать и какие связанные проверки повторить. Неизменившийся файл теста не гарантирует, что проверена последняя сборка. Список строится только по явным связям.

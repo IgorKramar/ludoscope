@@ -15,7 +15,17 @@ export function rng(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-export function simulate(input: unknown, signal?: AbortSignal) {
+interface SimulationObserver {
+  blocked(process: string, resource: string): void;
+  fired?(process: string): void;
+  tick?(step: number, resources: Readonly<Record<string, number>>): void;
+}
+export function simulate(
+  input: unknown,
+  signal?: AbortSignal,
+  observer?: SimulationObserver,
+) {
+  signal?.throwIfAborted();
   const m = Model.parse(input);
   const random = rng(m.seed);
   const state = { ...m.initial };
@@ -29,12 +39,19 @@ export function simulate(input: unknown, signal?: AbortSignal) {
     min?: number;
     max?: number;
   }[] = [];
-  const counts: Record<string, number> = {};
+  const counts: Record<string, number> = Object.create(null);
   const ids = new Set<string>();
-  for (const p of m.processes) {
+  // Compile recipe entries once per run. Only their outputs can overflow:
+  // stocks start finite, and a deduction is bounded by the available stock.
+  const recipes = m.processes.map((p) => {
     ensure(!ids.has(p.id), "DUPLICATE", p.id);
     ids.add(p.id);
-  }
+    return {
+      ...p,
+      inputs: Object.entries(p.inputs),
+      outputs: Object.entries(p.outputs),
+    };
+  });
   let overflow = false;
   function check(step: number) {
     for (const inv of m.invariants) {
@@ -49,20 +66,23 @@ export function simulate(input: unknown, signal?: AbortSignal) {
   check(0);
   for (let step = 1; step <= m.steps; step++) {
     signal?.throwIfAborted();
-    for (const p of m.processes)
+    for (const p of recipes)
       for (let i = 0; i < p.limit; i++) {
-        if (!Object.entries(p.inputs).every(([r, a]) => state[r] >= a)) break;
+        if ((i & 255) === 0) signal?.throwIfAborted();
+        if (!p.inputs.every(([r, a]) => state[r] >= a)) {
+          if (observer && p.probability > 0)
+            for (const [r, a] of p.inputs)
+              if (state[r] < a) observer.blocked(p.id, r);
+          break;
+        }
         if (random() >= p.probability) continue;
-        for (const [r, a] of Object.entries(p.inputs)) state[r] -= a;
-        for (const [r, a] of Object.entries(p.outputs)) state[r] += a;
+        for (const [r, a] of p.inputs) state[r] -= a;
+        for (const [r, a] of p.outputs) state[r] = finite(state[r] + a);
         counts[p.id] = (counts[p.id] ?? 0) + 1;
-        ensure(
-          Object.values(state).every(Number.isFinite),
-          "OVERFLOW",
-          "Non-finite resource",
-        );
+        observer?.fired?.(p.id);
       }
     check(step);
+    observer?.tick?.(step, { ...state });
     if (violations.length > 10000) {
       overflow = true;
       break;
@@ -75,7 +95,7 @@ export function simulate(input: unknown, signal?: AbortSignal) {
     model: m,
     seed: m.seed,
     final: state,
-    executions: counts,
+    executions: { ...counts },
     violations,
     stopped_early: overflow,
     trajectory,
@@ -84,6 +104,15 @@ export function simulate(input: unknown, signal?: AbortSignal) {
     ],
   };
 }
+function finite(value: number) {
+  ensure(Number.isFinite(value), "OVERFLOW", "Non-finite resource");
+  return value;
+}
+function delta(p: SystemModel["processes"][number], resource: string) {
+  const out = Object.hasOwn(p.outputs, resource) ? p.outputs[resource] : 0;
+  const cost = Object.hasOwn(p.inputs, resource) ? p.inputs[resource] : 0;
+  return out - cost;
+}
 export function economy(input: unknown) {
   const m = Model.parse(input);
   const resources = Object.keys(m.initial);
@@ -91,9 +120,7 @@ export function economy(input: unknown) {
     resources.map((r) => [
       r,
       m.processes.reduce(
-        (s, p) =>
-          s +
-          ((p.outputs[r] ?? 0) - (p.inputs[r] ?? 0)) * p.limit * p.probability,
+        (s, p) => finite(s + delta(p, r) * (p.limit * p.probability)),
         0,
       ),
     ]),
@@ -101,13 +128,20 @@ export function economy(input: unknown) {
   const freeSources = m.processes
     .filter(
       (p) =>
+        p.limit > 0 &&
+        p.probability > 0 &&
         Object.values(p.inputs).every((x) => x === 0) &&
         Object.values(p.outputs).some((x) => x > 0),
     )
     .map((p) => p.id);
   // Bounded exhaustive integer combinations certify a nonnegative net conversion, not reachability.
   const candidates = m.processes.filter(
-    (p) => p.probability === 1 && p.limit > 0,
+    (p) =>
+      p.probability === 1 &&
+      p.limit > 0 &&
+      [...Object.values(p.inputs), ...Object.values(p.outputs)].every(
+        (x) => Number.isSafeInteger(x) && Number.isSafeInteger(x * 4),
+      ),
   );
   const witnesses: { processes: string[]; net: Record<string, number> }[] = [];
   let searched = 0;
@@ -142,10 +176,7 @@ export function economy(input: unknown) {
         i,
         [...chosen, i],
         Object.fromEntries(
-          resources.map((r) => [
-            r,
-            sum[r] + (p.outputs[r] ?? 0) - (p.inputs[r] ?? 0),
-          ]),
+          resources.map((r) => [r, finite(sum[r] + delta(p, r))]),
         ),
       );
     }
@@ -158,7 +189,7 @@ export function economy(input: unknown) {
     gain_witnesses: witnesses,
     searched_combinations: searched,
     limitations: [
-      "Net rates ignore availability. Witnesses use at most four firings and deterministic rules; require seed stock and feasible scheduling. Legitimate sources are not automatically exploits. Absence of witnesses does not prove absence of arbitrage.",
+      "Net rates ignore availability. Witnesses use at most four firings and deterministic rules with safe whole units (including 4× amounts); require seed stock and feasible scheduling. Legitimate sources are not automatically exploits. Absence of witnesses does not prove absence of arbitrage.",
     ],
   };
 }
@@ -175,7 +206,11 @@ export function compare(input: unknown, seeds: number[]) {
     "LIMIT",
     "Batch work budget exceeded",
   );
-  const results = seeds.map((seed) => simulate({ ...m, seed }));
+  const results = seeds.map((seed) => {
+    const { stopped_early, final, violations } = simulate({ ...m, seed });
+    ensure(!stopped_early, "LIMIT", "Incomplete trajectory");
+    return { seed, final, violations };
+  });
   return {
     claim_type: "MODEL_RESULT",
     runs: results.map((r) => ({
@@ -186,12 +221,15 @@ export function compare(input: unknown, seeds: number[]) {
     summary: Object.fromEntries(
       Object.keys(m.initial).map((k) => {
         const xs = results.map((r) => r.final[k]);
+        const total = xs.reduce((a, b) => a + b, 0);
         return [
           k,
           {
             min: Math.min(...xs),
             max: Math.max(...xs),
-            mean: xs.reduce((a, b) => a + b, 0) / xs.length,
+            mean: Number.isFinite(total)
+              ? total / xs.length
+              : xs.reduce((mean, x, i) => mean + (x - mean) / (i + 1), 0),
           },
         ];
       }),
@@ -241,6 +279,7 @@ export function sensitivity(
           : p,
       ),
     });
+    ensure(!result.stopped_early, "LIMIT", "Incomplete trajectory");
     return { multiplier, final: result.final, violations: result.violations };
   });
 }

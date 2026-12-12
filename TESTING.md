@@ -1,5 +1,7 @@
 # Тестирование
 
+[0.8 beta verification](docs/verification-0.8.md). Run `npm exec -- playwright install chromium --only-shell` once if Chromium is missing, then `npm run test:studio`. Run `node scripts/evaluate.mjs` to score the archived synthetic answers.
+
 ```bash
 npm ci --ignore-scripts
 npm run check

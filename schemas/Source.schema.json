@@ -90,6 +90,14 @@
         "content_verified": {
           "type": "boolean"
         },
+        "coverage": {
+          "type": "string",
+          "enum": [
+            "bibliography",
+            "abstract",
+            "selected_sections"
+          ]
+        },
         "redistribution": {
           "type": "string",
           "const": "metadata_and_original_analysis_only"

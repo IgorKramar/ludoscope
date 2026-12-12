@@ -190,6 +190,70 @@
               "additionalProperties": false
             }
           },
+          "inquiry": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "formal_check": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "judgment": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "experiment": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "example": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "counterexample": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "audiences": {
+                "maxItems": 16,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "platforms": {
+                "maxItems": 16,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              }
+            },
+            "required": [
+              "data",
+              "formal_check",
+              "judgment",
+              "experiment",
+              "example",
+              "counterexample",
+              "audiences",
+              "platforms"
+            ],
+            "additionalProperties": false
+          },
           "selection": {
             "type": "object",
             "properties": {
