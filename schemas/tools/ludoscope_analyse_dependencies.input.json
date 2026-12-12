@@ -84,6 +84,10 @@
               "type": {
                 "type": "string",
                 "enum": [
+                  "Unlocks",
+                  "Rewards",
+                  "CompetesWith",
+                  "Balances",
                   "Enables",
                   "Requires",
                   "Produces",

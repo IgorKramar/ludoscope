@@ -5,6 +5,29 @@ const stopwords = new Set(
   ),
 );
 const aliases: Record<string, string> = {
+  монетизация: "monetization",
+  цена: "price",
+  игроки: "player",
+  новичок: "novice",
+  новички: "novice",
+  novices: "novice",
+  beginners: "novice",
+  дети: "children",
+  клавиатура: "keyboard",
+  геймпад: "controller",
+  жест: "gesture",
+  жесты: "gesture",
+  мобильный: "mobile",
+  телефон: "mobile",
+  цвет: "color",
+  мотивация: "motivation",
+  кооперация: "cooperation",
+  таймер: "timer",
+  темп: "pacing",
+  напряжение: "tension",
+  отдых: "rest",
+  реиграбельность: "replayability",
+  исследование_мира: "exploration",
   голод: "hunger",
   пища: "food",
   еда: "food",
@@ -74,7 +97,7 @@ export function normalizeTag(value: string) {
     .trim()
     .toLowerCase()
     .replace(/ё/g, "е");
-  if (aliases[normalized]) return aliases[normalized];
+  if (Object.hasOwn(aliases, normalized)) return aliases[normalized];
   if (/^голод[а-я]*$/.test(normalized)) return "hunger";
   if (/^автоматизаци[а-я]*$/.test(normalized)) return "automation";
   if (/^ресурс[а-я]*$/.test(normalized)) return "resource";
@@ -89,6 +112,7 @@ export function terms(value: string) {
           .toLowerCase()
           .replace(/ё/g, "е")
           .replace(/обратн(?:ая|ой|ую)\s+связ(?:ь|и|ью)/g, "feedback")
+          .replace(/исследовани[ея] мира/g, "exploration")
           .match(/[\p{L}\p{N}]+/gu) ?? []
       )
         .filter((t) => t.length > 1 && !stopwords.has(t))

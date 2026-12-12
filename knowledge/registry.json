@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "sources": [
     {
       "id": "source.schell",
-      "version": 2,
+      "version": 3,
       "title": "The Art of Game Design: A Book of Lenses",
       "authors": [
         "Jesse Schell"
@@ -18,12 +18,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.sylvester",
-      "version": 2,
+      "version": 3,
       "title": "Designing Games: A Guide to Engineering Experiences",
       "authors": [
         "Tynan Sylvester"
@@ -39,12 +40,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.koster",
-      "version": 2,
+      "version": 3,
       "title": "A Theory of Fun for Game Design",
       "authors": [
         "Raph Koster"
@@ -60,12 +62,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.sellers",
-      "version": 2,
+      "version": 3,
       "title": "Advanced Game Design: A Systems Approach",
       "authors": [
         "Michael Sellers"
@@ -81,12 +84,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.fullerton",
-      "version": 2,
+      "version": 3,
       "title": "Game Design Workshop",
       "authors": [
         "Tracy Fullerton"
@@ -100,12 +104,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.salen_zimmerman",
-      "version": 2,
+      "version": 3,
       "title": "Rules of Play: Game Design Fundamentals",
       "authors": [
         "Katie Salen",
@@ -122,12 +127,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.zubek",
-      "version": 2,
+      "version": 3,
       "title": "Elements of Game Design",
       "authors": [
         "Robert Zubek"
@@ -143,12 +149,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.costikyan",
-      "version": 2,
+      "version": 3,
       "title": "Uncertainty in Games",
       "authors": [
         "Greg Costikyan"
@@ -164,12 +171,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.juul",
-      "version": 2,
+      "version": 3,
       "title": "The Art of Failure: An Essay on the Pain of Playing Video Games",
       "authors": [
         "Jesper Juul"
@@ -185,12 +193,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.hodent",
-      "version": 2,
+      "version": 3,
       "title": "The Gamer’s Brain: How Neuroscience and UX Can Impact Video Game Design",
       "authors": [
         "Celia Hodent"
@@ -206,12 +215,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.swink",
-      "version": 2,
+      "version": 3,
       "title": "Game Feel: A Game Designer’s Guide to Virtual Sensation",
       "authors": [
         "Steve Swink"
@@ -227,12 +237,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.isbister",
-      "version": 2,
+      "version": 3,
       "title": "How Games Move Us: Emotion by Design",
       "authors": [
         "Katherine Isbister"
@@ -248,12 +259,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.characteristics",
-      "version": 2,
+      "version": 3,
       "title": "Characteristics of Games",
       "authors": [
         "George Skaff Elias",
@@ -271,12 +283,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": false,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "bibliography"
       }
     },
     {
       "id": "source.pcg",
-      "version": 2,
+      "version": 3,
       "title": "Procedural Content Generation in Games: A Textbook and an Overview of Current Research",
       "authors": [
         "Noor Shaker",
@@ -294,12 +307,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": true,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "selected_sections"
       }
     },
     {
       "id": "source.mda",
-      "version": 2,
+      "version": 3,
       "title": "MDA: A Formal Approach to Game Design and Game Research",
       "authors": [
         "Robin Hunicke",
@@ -316,12 +330,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": true,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "selected_sections"
       }
     },
     {
       "id": "source.nielsen",
-      "version": 2,
+      "version": 3,
       "title": "10 Usability Heuristics for User Interface Design",
       "authors": [
         "Jakob Nielsen"
@@ -336,12 +351,13 @@
       "provenance": {
         "access": "public_web",
         "content_verified": true,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "selected_sections"
       }
     },
     {
       "id": "source.schell_ru_2019",
-      "version": 1,
+      "version": 2,
       "title": "Геймдизайн: Как создать игру, в которую будут играть все",
       "authors": [
         "Jesse Schell"
@@ -428,12 +444,13 @@
           467
         ],
         "content_verified": true,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "selected_sections"
       }
     },
     {
       "id": "source.sylvester_ru_2020",
-      "version": 1,
+      "version": 2,
       "title": "Геймдизайн. Рецепты успеха лучших компьютерных игр от Super Mario и Doom до Assassin's Creed и дальше / Designing Games: A Guide to Engineering Experiences",
       "authors": [
         "Tynan Sylvester"
@@ -551,12 +568,13 @@
           405
         ],
         "content_verified": true,
-        "redistribution": "metadata_and_original_analysis_only"
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "selected_sections"
       }
     },
     {
       "id": "source.koster_user_pdf",
-      "version": 1,
+      "version": 2,
       "title": "A Theory of Fun for Game Design",
       "authors": [
         "Raph Koster"
@@ -618,8 +636,94 @@
           181
         ],
         "content_verified": true,
+        "redistribution": "metadata_and_original_analysis_only",
+        "coverage": "selected_sections"
+      }
+    },
+    {
+      "id": "source.wcag22",
+      "version": 1,
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "authors": [
+        "W3C"
+      ],
+      "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "edition": "W3C Recommendation, 12 December 2024",
+      "notes": "Reviewed criteria 1.4.1 and 2.5.1 for web interfaces. Application to native games is an analogy.",
+      "verification_status": "VERIFIED_SOURCE",
+      "accessed_at": "2026-12-12",
+      "license": "Bibliographic references and original commentary only. No rights to redistribute the source asserted.",
+      "provenance": {
+        "access": "public_web",
+        "content_verified": true,
+        "coverage": "selected_sections",
+        "redistribution": "metadata_and_original_analysis_only"
+      },
+      "year": 2024
+    },
+    {
+      "id": "source.xag116",
+      "version": 1,
+      "title": "Xbox Accessibility Guideline 116: Time limits",
+      "authors": [
+        "Microsoft"
+      ],
+      "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/116",
+      "edition": "Microsoft Learn archived XAG 116, accessed 2026-12-12",
+      "notes": "Reviewed Goal, Overview and Scoping questions. Archive, no claim of current certification criteria.",
+      "verification_status": "VERIFIED_SOURCE",
+      "accessed_at": "2026-12-12",
+      "license": "Bibliographic references and original commentary only. No rights to redistribute the source asserted.",
+      "provenance": {
+        "access": "public_web",
+        "content_verified": true,
+        "coverage": "selected_sections",
         "redistribution": "metadata_and_original_analysis_only"
       }
+    },
+    {
+      "id": "source.sdt_games_2006",
+      "version": 1,
+      "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+      "authors": [
+        "Richard M. Ryan",
+        "C. Scott Rigby",
+        "Andrew Przybylski"
+      ],
+      "url": "https://link.springer.com/article/10.1007/s11031-006-9051-8",
+      "edition": "Motivation and Emotion 30 (2006), DOI 10.1007/s11031-006-9051-8",
+      "notes": "Publisher abstract only. Full methods, measures and effect sizes were not examined.",
+      "verification_status": "VERIFIED_SOURCE",
+      "accessed_at": "2026-12-12",
+      "license": "Bibliographic references and original commentary only. No rights to redistribute the source asserted.",
+      "provenance": {
+        "access": "public_web",
+        "content_verified": true,
+        "coverage": "abstract",
+        "redistribution": "metadata_and_original_analysis_only"
+      },
+      "year": 2006
+    },
+    {
+      "id": "source.cpc_currency",
+      "version": 1,
+      "title": "The Consumer Protection Cooperation Network’s Key Principles on In-game Virtual Currencies",
+      "authors": [
+        "Consumer Protection Cooperation Network"
+      ],
+      "url": "https://commission.europa.eu/document/download/8af13e88-6540-436c-b137-9853e7fe866a_en?filename=Key+principles+on+in-game+virtual+currencies.pdf",
+      "edition": "Ares(2025)2303808, 21 March 2025",
+      "notes": "Reviewed scope and Principle 1. Used as design context, not a legal determination.",
+      "verification_status": "VERIFIED_SOURCE",
+      "accessed_at": "2026-12-12",
+      "license": "Bibliographic references and original commentary only. No rights to redistribute the source asserted.",
+      "provenance": {
+        "access": "public_web",
+        "content_verified": true,
+        "coverage": "selected_sections",
+        "redistribution": "metadata_and_original_analysis_only"
+      },
+      "year": 2025
     }
   ],
   "entries": [
@@ -2733,7 +2837,7 @@
     },
     {
       "id": "knowledge.lens_consequence",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза прослеживаемого последствия",
       "description": "Оригинальная линза LUDOSCOPE для прослеживания связи действия игрока с отложенным последствием и доступной обратной связью.",
@@ -2777,11 +2881,23 @@
       "verification_status": "EXPERT_INFERENCE",
       "confidence": "low",
       "evidence_locator": "Original LUDOSCOPE lens v1",
-      "interpretation": "Авторский аналитический вопрос, вдохновлённый указанными основаниями, без атрибуции формулировки авторам."
+      "interpretation": "Авторский аналитический вопрос, вдохновлённый указанными основаниями, без атрибуции формулировки авторам.",
+      "inquiry": {
+        "data": "Action log and later states",
+        "formal_check": "Match each delayed effect to a prior action ID.",
+        "judgment": "Decide which links should remain mysterious.",
+        "experiment": "Compare recall after an immediate receipt versus no receipt.",
+        "example": "A seed planted in spring blooms in winter.",
+        "counterexample": "A random storm has no player origin.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": []
+      }
     },
     {
       "id": "knowledge.lens_information",
-      "version": 2,
+      "version": 3,
       "kind": "Lens",
       "title": "Линза цены информации",
       "description": "Оригинальная линза LUDOSCOPE для различения намеренной игровой неопределённости и ненужных затрат на поиск уже доступной информации.",
@@ -2844,11 +2960,25 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Hidden facts and retrieval costs",
+        "formal_check": "Count steps needed to reveal each relevant fact.",
+        "judgment": "Separate desired suspense from needless lookup.",
+        "experiment": "Compare search time with a pinned clue.",
+        "example": "Fuel is visible only in the hold.",
+        "counterexample": "A detective puzzle deliberately hides the culprit.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": [
+          "mobile"
+        ]
       }
     },
     {
       "id": "knowledge.lens_generator_contract",
-      "version": 2,
+      "version": 3,
       "kind": "Lens",
       "title": "Линза договора генератора",
       "description": "Оригинальная линза LUDOSCOPE для проверки минимального договора валидности обязательного процедурно создаваемого контента.",
@@ -2907,6 +3037,16 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Seeds, levels and required paths",
+        "formal_check": "Check goal reachability for every sampled seed.",
+        "judgment": "Decide which deviations are interesting.",
+        "experiment": "Compare blocked runs before and after a repair rule.",
+        "example": "A generated island needs a dock.",
+        "counterexample": "A scenic background needs no path.",
+        "audiences": [],
+        "platforms": []
       }
     },
     {
@@ -6039,7 +6179,7 @@
     },
     {
       "id": "knowledge.schell.lens_missing_bridge",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза пропущенного звена",
       "description": "Оригинальная линза LUDOSCOPE ищет незаполненную связь между обещанной эмоцией и конкретным взаимодействием. Она уместна, когда обоснование механики перескакивает от наличия темы или ресурса непосредственно к переживанию игрока.",
@@ -6126,11 +6266,23 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Intended experience and event trace",
+        "formal_check": "Check that the proposed trigger can occur before the response.",
+        "judgment": "Assess whether the event expresses the intended theme.",
+        "experiment": "Ask what caused concern with and without the trigger.",
+        "example": "A fading lantern signals a short reserve.",
+        "counterexample": "A threat never shown cannot explain a visual reaction.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": []
       }
     },
     {
       "id": "knowledge.schell.lens_unnecessary_fidelity",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза дорогой подробности",
       "description": "Оригинальная линза LUDOSCOPE исследует стоимость подробности симуляции относительно существенного опыта. Она помогает искать более простое средство передачи нужного смысла, сохраняя право автора выбрать научную точность как самостоятельную цель.",
@@ -6217,11 +6369,25 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Detailed model and simplified rules",
+        "formal_check": "Compare available actions at matched checkpoints.",
+        "judgment": "Decide which details carry artistic meaning.",
+        "experiment": "Compare route plans with coarse versus fine weather.",
+        "example": "Wind changes sailing routes.",
+        "counterexample": "A decorative ripple need not change navigation.",
+        "audiences": [
+          "expert"
+        ],
+        "platforms": [
+          "mobile"
+        ]
       }
     },
     {
       "id": "knowledge.schell.lens_audience_counterexample",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза непохожего участника",
       "description": "Оригинальная линза LUDOSCOPE проверяет скрытый перенос собственного вкуса и компетентности дизайнера на других людей. Контрпример ищется в реальном контексте и предшествующем опыте, а не в стереотипном демографическом образе.",
@@ -6309,11 +6475,25 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Recruitment criteria and prior experience",
+        "formal_check": "Compare recruited groups to the target sampling plan.",
+        "judgment": "Identify who may be missing and why.",
+        "experiment": "Repeat the first task with newcomers and veterans separately.",
+        "example": "Veterans recognise a genre symbol.",
+        "counterexample": "Testing only developers cannot represent new players.",
+        "audiences": [
+          "novice",
+          "expert",
+          "children"
+        ],
+        "platforms": []
       }
     },
     {
       "id": "knowledge.schell.lens_hidden_skill",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза незаявленного требования",
       "description": "Оригинальная линза LUDOSCOPE ищет умение, которое фактически необходимо для успешной игры, но не входит в обещанный опыт. Это может быть запоминание фиксированной последовательности, неудобный хват, различение сигнала или знание интерфейса.",
@@ -6399,11 +6579,27 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Required actions and control bindings",
+        "formal_check": "List simultaneous inputs per required transition.",
+        "judgment": "Decide whether execution is part of the promised challenge.",
+        "experiment": "Compare errors with a toggle instead of a held key.",
+        "example": "A puzzle requires holding two buttons.",
+        "counterexample": "A rhythm exercise intentionally tests timing.",
+        "audiences": [
+          "novice",
+          "motor"
+        ],
+        "platforms": [
+          "controller",
+          "keyboard"
+        ]
       }
     },
     {
       "id": "knowledge.schell.lens_alternative_survival",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза жизнеспособной альтернативы",
       "description": "Оригинальная линза LUDOSCOPE рассматривает не число вариантов, а наличие ситуаций, где каждый нужен для цели или значимого самовыражения. Её задача — не требовать равных вариантов во всех состояниях, а отделить специализацию от ложного выбора.",
@@ -6493,11 +6689,23 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Costs, outcomes and reachable states",
+        "formal_check": "Find states where the cheaper choice fails a constraint.",
+        "judgment": "Assess what players value beyond the objective.",
+        "experiment": "Compare strategy choice with and without storage limits.",
+        "example": "A slow cart carries fragile goods safely.",
+        "counterexample": "A cheap route through a locked area is infeasible.",
+        "audiences": [
+          "expert"
+        ],
+        "platforms": []
       }
     },
     {
       "id": "knowledge.schell.lens_signal_truth",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза правдивого отклика",
       "description": "Оригинальная линза LUDOSCOPE проверяет соответствие видимого ответа тому, что система действительно сделала. Она различает богатую выразительность, подтверждение принятой команды и свидетельство завершённого результата, особенно при задержках и сменах режима.",
@@ -6586,11 +6794,25 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Displayed status and authoritative events",
+        "formal_check": "Count confirmations preceding rejected commands.",
+        "judgment": "Decide what a confirmation promises.",
+        "experiment": "Compare repeated inputs under pending and accepted signals.",
+        "example": "A pending badge accompanies delayed crafting.",
+        "counterexample": "An idle animation conveys no acceptance.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": [
+          "controller"
+        ]
       }
     },
     {
       "id": "knowledge.schell.lens_convergence_residue",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза следа после схождения",
       "description": "Оригинальная линза LUDOSCOPE исследует, какие последствия выбора сохраняются, когда сюжетные пути снова сходятся. Она оценивает память мира, отношение персонажа, доступную информацию и самоопределение участника отдельно от количества уникальных сцен и концовок.",
@@ -6676,11 +6898,21 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Branch graph and persistent flags",
+        "formal_check": "Compare world facts on entry to the shared scene.",
+        "judgment": "Assess whether a remembered detail matters.",
+        "experiment": "Compare recall with and without an altered greeting.",
+        "example": "A rescued guide returns at camp.",
+        "counterexample": "A decorative fork promises no lasting effect.",
+        "audiences": [],
+        "platforms": []
       }
     },
     {
       "id": "knowledge.schell.lens_observation_cost",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза цены вмешательства",
       "description": "Оригинальная линза LUDOSCOPE ставит под проверку не только игру, но и условия самого исследования. Она выясняет, какую информацию ведущий получает вопросом или подсказкой и какое поведение этим перестаёт наблюдать в самостоятельном виде.",
@@ -6767,6 +6999,18 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Prompt times and participant actions",
+        "formal_check": "Flag decisions occurring immediately after prompts.",
+        "judgment": "Assess whether a question disclosed a solution.",
+        "experiment": "Compare concurrent questioning with retrospective replay.",
+        "example": "A hint request reveals a hidden switch.",
+        "counterexample": "A post-session question cannot change the prior run.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": []
       }
     },
     {
@@ -9466,7 +9710,7 @@
     },
     {
       "id": "knowledge.sylvester.lens_experience_purpose",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза значимого изменения",
       "description": "Оригинальная линза LUDOSCOPE для привязки механики к переживанию: проследить правило, возникшее событие, значимую ценность и канал понимания. Используется как вопрос к конкретному узлу Mechanic или Rule и связанному ExperienceGoal, а не как оригинальная именованная линза Сильвестра или Шелла.",
@@ -9552,11 +9796,21 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Rule change, visible cues and intent",
+        "formal_check": "Count reachable states in which the change can be seen.",
+        "judgment": "Assess how the change relates to the promised experience.",
+        "experiment": "Compare unprompted descriptions across variants.",
+        "example": "The last ration changes the shared meal.",
+        "counterexample": "A hidden counter need not be visible to alter later outcomes.",
+        "audiences": [],
+        "platforms": []
       }
     },
     {
       "id": "knowledge.sylvester.lens_complexity_return",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза цены внимания",
       "description": "Оригинальная линза LUDOSCOPE для Mechanic, PlayerAction и Constraint: сопоставить обучение и поддержание правила с новыми различимыми решениями. Её задача — раскрыть смысл добавления или удаления механики, сохраняя право автора на сложность, вариативность и повторение.",
@@ -9642,11 +9896,23 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Rules, options and dependencies",
+        "formal_check": "Remove one rule and compare feasible choices.",
+        "judgment": "Assess which trade-offs justify extra thought.",
+        "experiment": "Compare plan explanations across simplified variants.",
+        "example": "An extra fuel type opens a shortcut.",
+        "counterexample": "Two identical tokens may serve a narrative purpose.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": []
       }
     },
     {
       "id": "knowledge.sylvester.lens_interaction_consequence",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза отдалённого последствия",
       "description": "Оригинальная линза LUDOSCOPE для change impact: от изменяемого правила проследить полезные и нежелательные последствия по связанным системам и артефактам. Применяется к подтверждённым связям или явно маркированным зависимостям-гипотезам; не превращает сам факт достижимости по графу в доказанный эффект.",
@@ -9730,11 +9996,23 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Linked mechanics and before/after traces",
+        "formal_check": "Compare downstream state deltas for identical inputs.",
+        "judgment": "Judge which emergent interactions deserve preservation.",
+        "experiment": "Replay an old strategy after the change.",
+        "example": "Faster mining changes workshop queues.",
+        "counterexample": "A graph path alone does not demonstrate an effect.",
+        "audiences": [
+          "expert"
+        ],
+        "platforms": []
       }
     },
     {
       "id": "knowledge.sylvester.lens_story_agency",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза соавторства и свидетельства",
       "description": "Оригинальная линза LUDOSCOPE для NarrativeEvent, PlayerAction и DesignDecision: отделить исследование уже случившегося, выбор написанной автором ветви и системное изменение будущего. Такое различение помогает честно объяснить характер влияния, не объявляя один способ повествования универсально лучшим.",
@@ -9821,11 +10099,21 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Dialogue branches and fixed story facts",
+        "formal_check": "Find outcomes reachable under only one player choice.",
+        "judgment": "Judge what scope of influence the scene promises.",
+        "experiment": "Ask which outcomes felt attributable to the player.",
+        "example": "A choice changes who accompanies a journey.",
+        "counterexample": "A fixed ending can still allow personal expression.",
+        "audiences": [],
+        "platforms": []
       }
     },
     {
       "id": "knowledge.sylvester.lens_foreseeable_choice",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза доступного предвидения",
       "description": "Оригинальная линза LUDOSCOPE для выбора и информационных ограничений: перечислить доступные сведения, изучаемые закономерности, скрытые состояния и неопределённые будущие последствия. Помогает отличать незнание правила от содержательного прогнозирования, а очевидность исхода — от понятности управления.",
@@ -9912,11 +10200,23 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Decision points and available clues",
+        "formal_check": "Check which cues appear before commitment.",
+        "judgment": "Assess which risks should remain uncertain.",
+        "experiment": "Compare predictions with a visible hazard cue.",
+        "example": "A damaged bridge creaks before crossing.",
+        "counterexample": "Hindsight cannot establish prior knowledge.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": []
       }
     },
     {
       "id": "knowledge.sylvester.lens_mastery_shift",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза задачи после освоения",
       "description": "Оригинальная линза LUDOSCOPE для ProgressionMilestone и PlayerAction: представить одну задачу до обучения и после него, затем найти, что поддерживает новую мыслительную работу. Фокус на изменении контекста, а не обязательном добавлении прогрессии или повышении всех чисел.",
@@ -10002,11 +10302,23 @@
           "review",
           "validate"
         ]
+      },
+      "inquiry": {
+        "data": "Repeated tasks and available shortcuts",
+        "formal_check": "Measure remaining decisions after automating a solved task.",
+        "judgment": "Judge whether fluency or novelty is the goal.",
+        "experiment": "Compare plans once a routine is automated.",
+        "example": "Automatic sorting redirects attention to routing.",
+        "counterexample": "Practice repetition may be the intended activity.",
+        "audiences": [
+          "expert"
+        ],
+        "platforms": []
       }
     },
     {
       "id": "knowledge.sylvester.lens_signal_survival",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза устойчивого сигнала",
       "description": "Оригинальная линза LUDOSCOPE для Feedback и Evidence: мысленно или в прототипе убрать один канал сообщения и проверить, остаётся ли доступным ключевой смысл. Одновременно проверяется, не становится ли резервная подсказка навязчивой для игрока, который уже понял сообщение, но выбрал другой путь.",
@@ -10092,6 +10404,20 @@
           "design",
           "review",
           "validate"
+        ]
+      },
+      "inquiry": {
+        "data": "Transient cues and persistent records",
+        "formal_check": "Check for a later route to each missed cue.",
+        "judgment": "Decide how long information should remain recoverable.",
+        "experiment": "Compare recovery after a controlled interruption.",
+        "example": "A log retains a missed instruction.",
+        "counterexample": "A disappearing clue can be an intentional memory test.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": [
+          "mobile"
         ]
       }
     },
@@ -12971,7 +13297,7 @@
     },
     {
       "id": "knowledge.koster.lens_already_solved",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза уже решённой задачи",
       "description": "Оригинальный вопрос LUDOSCOPE рассматривает поздний контент глазами участника, который уже понимает основной принцип. Он помогает отличить новую возможность от повторного предъявления известного под другим названием.",
@@ -13033,11 +13359,23 @@
           "section": "Grounding: exhaustion and paths to boredom",
           "claim_scope": "derived_method"
         }
-      ]
+      ],
+      "inquiry": {
+        "data": "Repeated decisions and predicted outcomes",
+        "formal_check": "Compare the success of one fixed policy across tasks.",
+        "judgment": "Assess why a predictable activity might still be valued.",
+        "experiment": "Ask experienced players to predict a new case.",
+        "example": "One opening solves every board.",
+        "counterexample": "Knowing the tactic does not guarantee dexterity.",
+        "audiences": [
+          "expert"
+        ],
+        "platforms": []
+      }
     },
     {
       "id": "knowledge.koster.lens_missing_foothold",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза отсутствующей опоры",
       "description": "Оригинальная линза LUDOSCOPE спрашивает, есть ли у человека доступное основание построить первое полезное предсказание. Она направлена на потенциальную обучаемость структуры, а не на объявление сложной системы ошибкой.",
@@ -13099,11 +13437,24 @@
           "section": "Grounding: unfamiliar structure and overload",
           "claim_scope": "derived_method"
         }
-      ]
+      ],
+      "inquiry": {
+        "data": "Tutorial events and failures",
+        "formal_check": "Count examples visible before the first penalty.",
+        "judgment": "Judge whether the example teaches the intended relation.",
+        "experiment": "Compare first attempts after a safe demonstration.",
+        "example": "A safe tile demonstrates a switch.",
+        "counterexample": "A random reward may teach a false pattern.",
+        "audiences": [
+          "novice",
+          "children"
+        ],
+        "platforms": []
+      }
     },
     {
       "id": "knowledge.koster.lens_portable_relation",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза переносимого отношения",
       "description": "Оригинальная линза LUDOSCOPE ищет то, что сохраняется при изменении поверхности задачи. Её цель — проверить, действительно ли новая ситуация требует обобщения, а не повторения точной моторной или сюжетной последовательности.",
@@ -13164,11 +13515,23 @@
           "section": "Grounding: understanding, practice, and transfer",
           "claim_scope": "derived_method"
         }
-      ]
+      ],
+      "inquiry": {
+        "data": "Task pairs and their underlying rules",
+        "formal_check": "Verify the rule is unchanged under a new layout.",
+        "judgment": "Assess whether surface cues reveal the answer.",
+        "experiment": "Compare transfer after varying only the artwork.",
+        "example": "Players reuse a ratio on a new map.",
+        "counterexample": "Repeating the exact layout permits memorisation.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": []
+      }
     },
     {
       "id": "knowledge.koster.lens_rewarded_avoidance",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза вознаграждаемого избегания",
       "description": "Оригинальная линза LUDOSCOPE выясняет, не делает ли система наиболее выгодным уход от того опыта, который она обещает. Она рассматривает правила и стимулы без предположения, что игрок обязан добровольно создавать себе неудобство.",
@@ -13229,11 +13592,23 @@
           "section": "Grounding: optimization, circumvention, and mastery rewards",
           "claim_scope": "derived_method"
         }
-      ]
+      ],
+      "inquiry": {
+        "data": "Target skill and alternate reward paths",
+        "formal_check": "Search for a legal reward path bypassing the skill.",
+        "judgment": "Distinguish a bypass from a welcome alternative.",
+        "experiment": "Compare strategy use when reward costs change.",
+        "example": "Waiting pays more than solving the task.",
+        "counterexample": "An accessibility option may intentionally skip a barrier.",
+        "audiences": [
+          "expert"
+        ],
+        "platforms": []
+      }
     },
     {
       "id": "knowledge.koster.lens_same_rules_different_meaning",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза другого значения того же действия",
       "description": "Оригинальная линза LUDOSCOPE сравнивает две формы одной механики и спрашивает, что меняется для человека при неизменной формальной структуре. Она удерживает художественную и культурную интерпретацию рядом с вычислимой моделью, не смешивая их статусы.",
@@ -13297,11 +13672,21 @@
           "section": "Grounding: metaphor, whole experience, and ethical semantics",
           "claim_scope": "derived_method"
         }
-      ]
+      ],
+      "inquiry": {
+        "data": "Matched rules and different framing",
+        "formal_check": "Compare state transitions for identical actions.",
+        "judgment": "Interpret cultural associations with each frame.",
+        "experiment": "Ask participants to describe the same action under both themes.",
+        "example": "Moving tokens is framed as rescuing travellers.",
+        "counterexample": "Different win conditions change more than framing.",
+        "audiences": [],
+        "platforms": []
+      }
     },
     {
       "id": "knowledge.koster.lens_enjoyment_not_learning",
-      "version": 1,
+      "version": 2,
       "kind": "Lens",
       "title": "Линза ценности без нового урока",
       "description": "Оригинальная линза LUDOSCOPE проверяет, не вытесняет ли применение learning-подхода другие намеренно выбранные переживания. Она нужна, когда знакомая практика, красота, общение или сложное размышление ценны без открытия нового правила.",
@@ -13366,7 +13751,17 @@
           "section": "Grounding: author terminology, recognition, fulfillment, and presentation",
           "claim_scope": "derived_method"
         }
-      ]
+      ],
+      "inquiry": {
+        "data": "Stated goals and self-reports",
+        "formal_check": "Separate repeated tasks from first encounters in the log.",
+        "judgment": "Interpret whether comfort or expression is the goal.",
+        "experiment": "Ask why participants choose a familiar activity again.",
+        "example": "A returning player tends a garden.",
+        "counterexample": "High repetition alone cannot show enjoyment.",
+        "audiences": [],
+        "platforms": []
+      }
     },
     {
       "id": "knowledge.koster.conflict_learning_routine",
@@ -13769,6 +14164,742 @@
           "claim_scope": "cross_source_inference"
         }
       ]
+    },
+    {
+      "id": "knowledge.web_colour",
+      "version": 1,
+      "kind": "Principle",
+      "title": "Visual communication beyond colour",
+      "description": "WCAG calls for another visual means when colour conveys information or guides an action.",
+      "source_ids": [
+        "source.wcag22"
+      ],
+      "school": "wcag22",
+      "tags": [
+        "color",
+        "accessibility",
+        "feedback",
+        "web"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "A web screen encodes game state visually."
+      ],
+      "questions": [
+        "Which state loses its meaning without hue?"
+      ],
+      "recommendations": [
+        "Check shape, position and labels independently."
+      ],
+      "limitations": [
+        "No claim that adding text ensures overall accessibility."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.lens_signal_pair"
+      ],
+      "verification_status": "VERIFIED_SOURCE",
+      "confidence": "medium",
+      "evidence_locator": "WCAG 2.2, 1.4.1 Use of Color",
+      "interpretation": "Only the description summarizes the cited passage. Questions, advice and applications are LUDOSCOPE interpretations."
+    },
+    {
+      "id": "knowledge.web_gesture",
+      "version": 1,
+      "kind": "Principle",
+      "title": "Alternatives to path gestures",
+      "description": "WCAG calls for single-pointer alternatives to multi-point or path-dependent gestures except where the gesture is essential.",
+      "source_ids": [
+        "source.wcag22"
+      ],
+      "school": "wcag22",
+      "tags": [
+        "gesture",
+        "mobile",
+        "accessibility",
+        "web"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "An authored web interaction depends on a gesture."
+      ],
+      "questions": [
+        "Is the trajectory itself the task?"
+      ],
+      "recommendations": [
+        "List alternate controls by action."
+      ],
+      "limitations": [
+        "This criterion alone cannot establish conformance."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.lens_input_route"
+      ],
+      "verification_status": "VERIFIED_SOURCE",
+      "confidence": "medium",
+      "evidence_locator": "WCAG 2.2, 2.5.1 Pointer Gestures",
+      "interpretation": "Only the description summarizes the cited passage. Questions, advice and applications are LUDOSCOPE interpretations."
+    },
+    {
+      "id": "knowledge.xag_time",
+      "version": 1,
+      "kind": "Principle",
+      "title": "Reading time outside the core loop",
+      "description": "The archived Xbox guidance distinguishes deadlines in menus and messages from time pressure intrinsic to play.",
+      "source_ids": [
+        "source.xag116"
+      ],
+      "school": "xag116",
+      "tags": [
+        "timer",
+        "accessibility",
+        "onboarding",
+        "interface"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "A notification expires."
+      ],
+      "questions": [
+        "Is the deadline part of the central challenge?"
+      ],
+      "recommendations": [
+        "Classify notification timers independently of play clocks."
+      ],
+      "limitations": [
+        "Archived guidance, not a universal time threshold."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.lens_expiry"
+      ],
+      "verification_status": "VERIFIED_SOURCE",
+      "confidence": "medium",
+      "evidence_locator": "Overview and Scoping questions",
+      "interpretation": "Only the description summarizes the cited passage. Questions, advice and applications are LUDOSCOPE interpretations."
+    },
+    {
+      "id": "knowledge.sdt_association",
+      "version": 1,
+      "kind": "Principle",
+      "title": "Perceived control and competence",
+      "description": "The authors report associations between enjoyment and perceived autonomy and competence in studies 1–3.",
+      "source_ids": [
+        "source.sdt_games_2006"
+      ],
+      "school": "sdt_games_2006",
+      "tags": [
+        "motivation",
+        "control",
+        "competence",
+        "agency",
+        "autonomy"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "A design goal concerns perceived control."
+      ],
+      "questions": [
+        "What alternatives did participants say they had?"
+      ],
+      "recommendations": [
+        "Collect perceived agency separately from branching counts."
+      ],
+      "limitations": [
+        "Abstract only. Neither causality nor an expected effect size follows."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.lens_voluntary_role"
+      ],
+      "verification_status": "VERIFIED_SOURCE",
+      "confidence": "medium",
+      "evidence_locator": "Publisher abstract, studies 1–3 only",
+      "interpretation": "Only the description summarizes the cited passage. Questions, advice and applications are LUDOSCOPE interpretations."
+    },
+    {
+      "id": "knowledge.paid_price",
+      "version": 1,
+      "kind": "Principle",
+      "title": "Real prices in currency-based stores",
+      "description": "The CPC Network recommends prominent real-money prices for digital goods sold through purchased virtual currency.",
+      "source_ids": [
+        "source.cpc_currency"
+      ],
+      "school": "cpc_currency",
+      "tags": [
+        "price",
+        "currency",
+        "economy",
+        "monetization"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "People spend purchased currency on digital goods."
+      ],
+      "questions": [
+        "Can the buyer tell the real cost before confirmation?"
+      ],
+      "recommendations": [
+        "Show the price and the required wallet top-up separately."
+      ],
+      "limitations": [
+        "EU guidance within the stated scope. No legal opinion or automated compliance verdict."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.lens_wallet_gap"
+      ],
+      "verification_status": "VERIFIED_SOURCE",
+      "confidence": "medium",
+      "evidence_locator": "Scope, p. 1 and Principle 1, p. 2",
+      "interpretation": "Only the description summarizes the cited passage. Questions, advice and applications are LUDOSCOPE interpretations."
+    },
+    {
+      "id": "knowledge.lens_signal_pair",
+      "version": 1,
+      "kind": "Lens",
+      "title": "Signal redundancy",
+      "description": "Check whether players can distinguish an urgent state without relying on colour alone.",
+      "source_ids": [
+        "source.wcag22"
+      ],
+      "school": "ludoscope_original_lens",
+      "tags": [
+        "feedback",
+        "accessibility",
+        "color",
+        "interface",
+        "signal"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "A status change is colour-coded."
+      ],
+      "questions": [
+        "Which non-colour cue identifies the change?"
+      ],
+      "recommendations": [
+        "Test the icon in its actual scene."
+      ],
+      "limitations": [
+        "Contrast, crowding and timing still matter."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.web_colour"
+      ],
+      "verification_status": "EXPERT_INFERENCE",
+      "confidence": "low",
+      "evidence_locator": "Adaptation of 1.4.1",
+      "interpretation": "Original design inquiry. An experiment proposal is not an observation.",
+      "selection": {
+        "any_tags": [
+          "feedback",
+          "accessibility",
+          "color",
+          "interface",
+          "signal"
+        ],
+        "all_tags": [],
+        "excluded_tags": [],
+        "required_system_types": [],
+        "modes": []
+      },
+      "inquiry": {
+        "data": "State list, labels and icon shapes",
+        "formal_check": "Find state pairs differing only by colour in the declared cues.",
+        "judgment": "Review visibility against the rendered background.",
+        "experiment": "Compare identification errors with colour alone and with shapes.",
+        "example": "An outlined padlock marks a closed gate.",
+        "counterexample": "A purely decorative gradient encodes no state.",
+        "audiences": [
+          "lowvision"
+        ],
+        "platforms": [
+          "web"
+        ]
+      }
+    },
+    {
+      "id": "knowledge.lens_input_route",
+      "version": 1,
+      "kind": "Lens",
+      "title": "Equivalent input routes",
+      "description": "Explore alternatives to a gesture without erasing a skill the designer wants players to practise.",
+      "source_ids": [
+        "source.wcag22"
+      ],
+      "school": "ludoscope_original_lens",
+      "tags": [
+        "gesture",
+        "interface",
+        "control",
+        "accessibility",
+        "input"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "An action depends on gesture recognition."
+      ],
+      "questions": [
+        "What has to stay difficult when the control changes?"
+      ],
+      "recommendations": [
+        "Compare the reachable outcomes of both routes."
+      ],
+      "limitations": [
+        "A movement challenge may be intentional."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.web_gesture"
+      ],
+      "verification_status": "EXPERT_INFERENCE",
+      "confidence": "low",
+      "evidence_locator": "Adaptation of 2.5.1",
+      "interpretation": "Original design inquiry. An experiment proposal is not an observation.",
+      "selection": {
+        "any_tags": [
+          "gesture",
+          "interface",
+          "control",
+          "accessibility",
+          "input"
+        ],
+        "all_tags": [],
+        "excluded_tags": [],
+        "required_system_types": [],
+        "modes": []
+      },
+      "inquiry": {
+        "data": "Gesture bindings and alternate buttons",
+        "formal_check": "Compare reachable actions under single-pointer input.",
+        "judgment": "Determine whether the motion itself is essential.",
+        "experiment": "Compare unaided completion using taps versus pinch gestures.",
+        "example": "Zoom has plus and minus buttons.",
+        "counterexample": "Tracing a specified path may be the challenge.",
+        "audiences": [
+          "motor"
+        ],
+        "platforms": [
+          "mobile",
+          "touch"
+        ]
+      }
+    },
+    {
+      "id": "knowledge.lens_expiry",
+      "version": 1,
+      "kind": "Lens",
+      "title": "Disappearing instructions",
+      "description": "Separate time spent reading a prompt from time spent acting on it.",
+      "source_ids": [
+        "source.xag116"
+      ],
+      "school": "ludoscope_original_lens",
+      "tags": [
+        "timer",
+        "accessibility",
+        "onboarding",
+        "interface",
+        "pacing"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "Tutorial tips vanish on a timer."
+      ],
+      "questions": [
+        "Can a participant return to a missed instruction?"
+      ],
+      "recommendations": [
+        "Offer a review path outside the deadline."
+      ],
+      "limitations": [
+        "Check whether pausing affects other players."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.xag_time"
+      ],
+      "verification_status": "EXPERT_INFERENCE",
+      "confidence": "low",
+      "evidence_locator": "Derived from XAG 116 Overview",
+      "interpretation": "Original design inquiry. An experiment proposal is not an observation.",
+      "selection": {
+        "any_tags": [
+          "timer",
+          "accessibility",
+          "onboarding",
+          "interface",
+          "pacing"
+        ],
+        "all_tags": [],
+        "excluded_tags": [],
+        "required_system_types": [],
+        "modes": []
+      },
+      "inquiry": {
+        "data": "Prompt timestamps, narration length and history",
+        "formal_check": "Flag tips that expire before narration ends without replay.",
+        "judgment": "Decide whether pausing disrupts shared play.",
+        "experiment": "Compare missed instructions with and without a review log.",
+        "example": "An onboarding card fades before its final sentence.",
+        "counterexample": "A race clock measures core play.",
+        "audiences": [
+          "novice",
+          "children"
+        ],
+        "platforms": [
+          "console"
+        ]
+      }
+    },
+    {
+      "id": "knowledge.lens_voluntary_role",
+      "version": 1,
+      "kind": "Lens",
+      "title": "Voluntary team roles",
+      "description": "Investigate whether cooperation leaves each participant room to choose their contribution.",
+      "source_ids": [
+        "source.sdt_games_2006"
+      ],
+      "school": "ludoscope_original_lens",
+      "tags": [
+        "motivation",
+        "social",
+        "cooperation",
+        "autonomy",
+        "agency"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "Players coordinate complementary tasks."
+      ],
+      "questions": [
+        "Can a player change roles without losing group access?"
+      ],
+      "recommendations": [
+        "Invite participants to describe roles separately."
+      ],
+      "limitations": [
+        "Role count cannot measure a sense of autonomy."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.sdt_association"
+      ],
+      "verification_status": "EXPERT_INFERENCE",
+      "confidence": "low",
+      "evidence_locator": "Inspired by publisher abstract, studies 1–4",
+      "interpretation": "Original design inquiry. An experiment proposal is not an observation.",
+      "selection": {
+        "any_tags": [
+          "motivation",
+          "social",
+          "cooperation",
+          "autonomy",
+          "agency"
+        ],
+        "all_tags": [],
+        "excluded_tags": [],
+        "required_system_types": [],
+        "modes": []
+      },
+      "inquiry": {
+        "data": "Role assignments and transfer rules",
+        "formal_check": "Check if each role has an available reassignment path.",
+        "judgment": "Consider whether group pressure makes the option unusable.",
+        "experiment": "Compare perceived role choice after a voluntary swap option.",
+        "example": "A crew can exchange duties at a dock.",
+        "counterexample": "Many role names may conceal identical duties.",
+        "audiences": [
+          "coop",
+          "multiplayer"
+        ],
+        "platforms": []
+      }
+    },
+    {
+      "id": "knowledge.lens_wallet_gap",
+      "version": 1,
+      "kind": "Lens",
+      "title": "Cash needed at checkout",
+      "description": "Inspect the gap between item price, wallet credit and the smallest sufficient cash purchase.",
+      "source_ids": [
+        "source.cpc_currency"
+      ],
+      "school": "ludoscope_original_lens",
+      "tags": [
+        "monetization",
+        "ethics",
+        "currency",
+        "price",
+        "economy"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "A store sells prepaid packs."
+      ],
+      "questions": [
+        "How much cash must leave the wallet now?"
+      ],
+      "recommendations": [
+        "Compare transparent mock offers with no transaction."
+      ],
+      "limitations": [
+        "Taxes, discounts and refunds require explicit assumptions."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.paid_price"
+      ],
+      "verification_status": "EXPERT_INFERENCE",
+      "confidence": "low",
+      "evidence_locator": "Design adaptation of Principle 1",
+      "interpretation": "Original design inquiry. An experiment proposal is not an observation.",
+      "selection": {
+        "any_tags": [
+          "monetization",
+          "ethics",
+          "currency",
+          "price",
+          "economy"
+        ],
+        "all_tags": [],
+        "excluded_tags": [],
+        "required_system_types": [],
+        "modes": []
+      },
+      "inquiry": {
+        "data": "Pack prices, wallet credit and item cost",
+        "formal_check": "Enumerate permitted pack combinations up to a stated spend cap.",
+        "judgment": "Assess whether the remaining credit is understandable.",
+        "experiment": "Compare predicted and simulated checkout totals on mock screens.",
+        "example": "A 60-token item requires a 100-token pack.",
+        "counterexample": "Tokens earned solely in play imply no cash payment.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": [
+          "mobile"
+        ]
+      }
+    },
+    {
+      "id": "knowledge.lens_recovery",
+      "version": 1,
+      "kind": "Lens",
+      "title": "Room to recover",
+      "description": "Trace the interval between a costly decision and the next opportunity to regroup.",
+      "source_ids": [
+        "source.mda"
+      ],
+      "school": "ludoscope_original_lens",
+      "tags": [
+        "rest",
+        "pacing",
+        "tension",
+        "loop",
+        "risk",
+        "recovery",
+        "reward"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "The loop alternates pressure and respite."
+      ],
+      "questions": [
+        "Can a player recover after an early error?"
+      ],
+      "recommendations": [
+        "Compare paths with and without a rest point."
+      ],
+      "limitations": [
+        "A quiet interval may still feel tense."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.mda_layers"
+      ],
+      "verification_status": "EXPERT_INFERENCE",
+      "confidence": "low",
+      "evidence_locator": "Design adaptation of MDA, Dynamics",
+      "interpretation": "Original design inquiry. An experiment proposal is not an observation.",
+      "selection": {
+        "any_tags": [
+          "rest",
+          "pacing",
+          "tension",
+          "loop",
+          "risk",
+          "recovery",
+          "reward"
+        ],
+        "all_tags": [],
+        "excluded_tags": [],
+        "required_system_types": [],
+        "modes": []
+      },
+      "inquiry": {
+        "data": "Encounter times, checkpoints and resource costs",
+        "formal_check": "Measure time to the next feasible rest point after one error.",
+        "judgment": "Judge whether recovery preserves the intended stakes.",
+        "experiment": "Compare retries after moving the rest point.",
+        "example": "A shelter allows a return before nightfall.",
+        "counterexample": "No enemies does not imply a relaxed player.",
+        "audiences": [
+          "novice"
+        ],
+        "platforms": []
+      }
+    },
+    {
+      "id": "knowledge.lens_route_memory",
+      "version": 1,
+      "kind": "Lens",
+      "title": "Exploration after the first visit",
+      "description": "Separate remembered geography from decisions that still respond to changing conditions.",
+      "source_ids": [
+        "source.mda"
+      ],
+      "school": "ludoscope_original_lens",
+      "tags": [
+        "exploration",
+        "replayability",
+        "route",
+        "uncertainty",
+        "map"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "A route can be repeated."
+      ],
+      "questions": [
+        "Why might a returning player change course?"
+      ],
+      "recommendations": [
+        "Track chosen paths and ask about landmarks."
+      ],
+      "limitations": [
+        "Different paths can reflect disorientation."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.mda_layers"
+      ],
+      "verification_status": "EXPERT_INFERENCE",
+      "confidence": "low",
+      "evidence_locator": "Design adaptation of MDA, Dynamics",
+      "interpretation": "Original design inquiry. An experiment proposal is not an observation.",
+      "selection": {
+        "any_tags": [
+          "exploration",
+          "replayability",
+          "route",
+          "uncertainty",
+          "map"
+        ],
+        "all_tags": [],
+        "excluded_tags": [],
+        "required_system_types": [],
+        "modes": []
+      },
+      "inquiry": {
+        "data": "Map, changing costs and chosen paths",
+        "formal_check": "Compare feasible routes after a landmark is known.",
+        "judgment": "Assess why rediscovery is valuable.",
+        "experiment": "Compare routes on a second visit after changing a bridge toll.",
+        "example": "A seasonal ford opens a shorter route.",
+        "counterexample": "A single scenic path can merit revisiting.",
+        "audiences": [
+          "expert"
+        ],
+        "platforms": []
+      }
+    },
+    {
+      "id": "knowledge.lens_response_window",
+      "version": 1,
+      "kind": "Lens",
+      "title": "Action to visible response",
+      "description": "Distinguish a delayed acknowledgment from a deliberately slow consequence.",
+      "source_ids": [
+        "source.mda"
+      ],
+      "school": "ludoscope_original_lens",
+      "tags": [
+        "feedback",
+        "control",
+        "latency",
+        "feel",
+        "animation",
+        "response"
+      ],
+      "applicable_genres": [],
+      "applicable_stages": [],
+      "conditions": [
+        "A command starts a long animation."
+      ],
+      "questions": [
+        "Can the player tell the input was registered?"
+      ],
+      "recommendations": [
+        "Measure acknowledgment separately from action completion."
+      ],
+      "limitations": [
+        "Latency alone cannot establish the intended feel."
+      ],
+      "conflicting_entry_ids": [],
+      "related_entry_ids": [
+        "knowledge.mda_layers"
+      ],
+      "verification_status": "EXPERT_INFERENCE",
+      "confidence": "low",
+      "evidence_locator": "Design adaptation of MDA, Dynamics",
+      "interpretation": "Original design inquiry. An experiment proposal is not an observation.",
+      "selection": {
+        "any_tags": [
+          "feedback",
+          "control",
+          "latency",
+          "feel",
+          "animation",
+          "response"
+        ],
+        "all_tags": [],
+        "excluded_tags": [],
+        "required_system_types": [],
+        "modes": []
+      },
+      "inquiry": {
+        "data": "Input, acknowledgment and completion timestamps on a common clock",
+        "formal_check": "Compare input-to-cue and input-to-completion quantiles.",
+        "judgment": "Decide whether the delay expresses weight or uncertainty.",
+        "experiment": "Compare repeated presses with an early cue at fixed completion time.",
+        "example": "A brief flash precedes a long crafting animation.",
+        "counterexample": "A frame count without a timebase cannot give latency.",
+        "audiences": [
+          "expert"
+        ],
+        "platforms": [
+          "controller",
+          "console"
+        ]
+      }
     }
   ]
 }

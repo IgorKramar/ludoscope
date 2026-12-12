@@ -41,13 +41,19 @@ export class KnowledgeRegistry implements RetrievalProvider {
             e.source_ids.every(
               (id) => source.get(id)?.verification_status === "VERIFIED_SOURCE",
             ) &&
-            !!e.evidence_locator,
+            !!e.evidence_locator.trim(),
           "PROVENANCE",
           e.id,
         );
     }
     for (const sourceItem of this.data.sources) {
       const p = sourceItem.provenance;
+      if (p?.coverage)
+        ensure(
+          p.content_verified === (p.coverage !== "bibliography"),
+          "PROVENANCE",
+          sourceItem.id,
+        );
       if (p?.access === "user_supplied" && p.content_verified)
         ensure(
           p.artifact_sha256 && p.pdf_pages && p.verified_pdf_pages?.length,
@@ -63,6 +69,13 @@ export class KnowledgeRegistry implements RetrievalProvider {
         );
     }
     for (const entry of this.data.entries) {
+      if (entry.inquiry)
+        ensure(
+          entry.kind === "Lens" &&
+            entry.verification_status === "EXPERT_INFERENCE",
+          "CLAIM_TYPE",
+          "Inquiry protocols are original LUDOSCOPE analyses",
+        );
       const selection = entry.selection;
       if (selection)
         ensure(
@@ -108,9 +121,9 @@ export class KnowledgeRegistry implements RetrievalProvider {
       if (entry.verification_status === "VERIFIED_SOURCE")
         for (const id of entry.source_ids) {
           const parent = source.get(id)!;
-          if (parent.provenance)
+          if (this.data.schema_version === "1.2" || parent.provenance)
             ensure(
-              parent.provenance.content_verified,
+              parent.provenance?.content_verified,
               "PROVENANCE",
               `Only bibliography verified: ${id}`,
             );
@@ -296,7 +309,19 @@ export async function projectRegistry(root: string) {
       JSON.parse(await readBounded(root, `.ludoscope/knowledge/${file}`)),
     );
     sources.push(...local.data.sources);
-    entries.push(...local.data.entries);
+    // In a mixed registry, preserve legacy entries but quarantine verified
+    // assertions without explicit content provenance. Never rewrite user files.
+    const unscoped = new Set(
+      local.data.sources.filter((s) => !s.provenance).map((s) => s.id),
+    );
+    for (const entry of local.data.entries) {
+      if (
+        entry.verification_status === "VERIFIED_SOURCE" &&
+        entry.source_ids.some((id) => unscoped.has(id))
+      )
+        entry.verification_status = "SOURCE_REQUIRED";
+      entries.push(entry);
+    }
   }
   return new KnowledgeRegistry({
     schema_version: builtin.data.schema_version,
