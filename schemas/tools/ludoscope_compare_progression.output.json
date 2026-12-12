@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "claim_type": {
+      "type": "string",
+      "const": "MODEL_RESULT"
+    },
+    "curves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "strategy": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,119}$"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stage": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,119}$"
+                },
+                "blocked": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "skill",
+                        "resource",
+                        "time"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "grind_actions": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "elapsed_seconds": {
+                  "type": "number"
+                },
+                "balance": {
+                  "type": "number"
+                },
+                "action_delta": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "stage",
+                "blocked",
+                "grind_actions",
+                "elapsed_seconds",
+                "balance",
+                "action_delta"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "strategy",
+          "points"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "claim_type",
+    "curves",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

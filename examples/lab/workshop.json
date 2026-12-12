@@ -1,0 +1,41 @@
+{
+  "seeds": [3, 5, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61],
+  "models": [
+    {
+      "id": "hand_mining",
+      "seed": 3,
+      "steps": 40,
+      "initial": { "ore": 0, "ingot": 0, "tool": 0 },
+      "processes": [
+        {
+          "id": "mine",
+          "inputs": {},
+          "outputs": { "ore": 1 },
+          "probability": 0.65,
+          "limit": 2
+        },
+        { "id": "smelt", "inputs": { "ore": 2 }, "outputs": { "ingot": 1 } },
+        { "id": "forge", "inputs": { "ingot": 3 }, "outputs": { "tool": 1 } }
+      ],
+      "invariants": [{ "resource": "ore", "max": 12 }]
+    },
+    {
+      "id": "assisted_mining",
+      "seed": 3,
+      "steps": 40,
+      "initial": { "ore": 0, "ingot": 0, "tool": 0 },
+      "processes": [
+        {
+          "id": "mine",
+          "inputs": {},
+          "outputs": { "ore": 1 },
+          "probability": 0.65,
+          "limit": 4
+        },
+        { "id": "smelt", "inputs": { "ore": 2 }, "outputs": { "ingot": 1 } },
+        { "id": "forge", "inputs": { "ingot": 3 }, "outputs": { "tool": 1 } }
+      ],
+      "invariants": [{ "resource": "ore", "max": 12 }]
+    }
+  ]
+}

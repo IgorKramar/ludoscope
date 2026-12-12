@@ -248,6 +248,7 @@ export class AnalysisEngine {
           "FIP synchronous simulation budget exceeded: <=500 steps and <=50000 process applications",
         );
       const r = simulate(a.model);
+      if (r.stopped_early) throw new Error("Incomplete trajectory");
       out.findings.push({
         message: `Seed ${a.model.seed}; formal model final resources: ${JSON.stringify(r.final).slice(0, 2500)}.`,
         claim_type: "MODEL_RESULT",

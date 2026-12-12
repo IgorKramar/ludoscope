@@ -455,6 +455,28 @@ describe("shared operations and real MCP protocol", () => {
         },
       },
       ludoscope_analyse_economy: { model },
+      ludoscope_inspect_map: { graph },
+      ludoscope_run_lab: { models: [model], seeds: [1] },
+      ludoscope_compare_progression: {
+        strategies: [
+          { id: "one", skills: [], initial: 0, gain: 1, seconds_per_action: 1 },
+        ],
+        stages: [
+          {
+            id: "stage",
+            cost: 1,
+            requires: [],
+            teaches: [],
+            reward: 0,
+            practice: 1,
+          },
+        ],
+      },
+      ludoscope_summarize_study: {
+        origin: "engineering_test",
+        unit: "ms",
+        rows: [{ scenario: "a", subject: "run", metric: "latency", value: 2 }],
+      },
       ludoscope_simulate_system: { model },
       ludoscope_compare_variants: { models: [model], seeds: [1, 2] },
       ludoscope_design_experiment: {

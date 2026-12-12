@@ -102,7 +102,14 @@ const RuleResult = obj({
   ...limits,
 });
 const Summary = obj({ min: n, max: n, mean: n });
+import { LabOutput } from "../simulation/lab.js";
+import { ProgressionReport, StudyReport } from "../analysis/research.js";
+import { MapReport } from "../analysis/map.js";
 export const resultSchemas = {
+  ludoscope_inspect_map: MapReport,
+  ludoscope_run_lab: LabOutput,
+  ludoscope_compare_progression: ProgressionReport,
+  ludoscope_summarize_study: StudyReport,
   ludoscope_check_traceability: TraceabilityReport,
   ludoscope_knowledge_get: obj({
     entries: z.array(Entry),

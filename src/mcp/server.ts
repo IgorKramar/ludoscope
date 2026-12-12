@@ -28,9 +28,14 @@ export function createServer(root: string, options: AgentApiOptions = {}) {
           openWorldHint: false,
         },
       },
-      async (input: unknown) => {
+      async (input: unknown, extra: { signal: AbortSignal }) => {
         try {
-          const result = await invoke(name as OperationName, input, store);
+          const result = await invoke(
+            name as OperationName,
+            input,
+            store,
+            extra.signal,
+          );
           const body = {
             schema_version: "1.0" as const,
             operation: name,

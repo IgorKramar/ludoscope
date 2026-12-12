@@ -19,3 +19,8 @@ export * from "./integration/chronicler.js";
 export * from "./integration/chronicle-http.js";
 export * from "./integration/chronicle-host.js";
 export * from "./integration/engines.js";
+export * from "./simulation/lab.js";
+export { isolated } from "./simulation/isolated.js";
+export * from "./analysis/map.js";
+export * from "./analysis/research.js";
+export * from "./analysis/adapters.js";

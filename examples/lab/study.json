@@ -1,0 +1,6 @@
+{"origin":"engineering_test","unit":"ms","rows":[
+{"scenario":"reference","subject":"run.a","metric":"latency","value":10},
+{"scenario":"reference","subject":"run.a","metric":"latency","value":14},
+{"scenario":"reference","subject":"run.b","metric":"latency","value":24},
+{"scenario":"reference","subject":"run.c","metric":"latency","value":null}
+]}

@@ -7,6 +7,7 @@ import {
   unlink,
   readFile,
 } from "node:fs/promises";
+import { constants } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { ensure } from "./errors.js";
@@ -56,7 +57,12 @@ export async function readBufferBounded(
   relative: string,
 ): Promise<Buffer> {
   const file = await contained(root, relative);
-  const h = await open(file, "r");
+  const h = await open(
+    file,
+    constants.O_RDONLY |
+      (constants.O_NOFOLLOW ?? 0) |
+      (constants.O_NONBLOCK ?? 0),
+  );
   try {
     const stat = await h.stat();
     ensure(
